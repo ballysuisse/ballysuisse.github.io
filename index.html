@@ -238,7 +238,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 //   images/<Project>/<Asset>/about.txt     - optional asset description (pipeline notes)
 //   images/<Project>/<image>.jpg           - an asset with a single image, named after the file
 //   images/<Project>/cover.jpg, about.txt  - optional project cover and description
-//   logos/<studio-id>.png or .svg          - studio logo, e.g. logos/kalypso-media.png
+//   <studio-id>.png or logos/<studio-id>.png - studio logo, e.g. kalypso-media.png
 // Leading numbers ("01 Tropico 7", "2 Building") set the order and are not shown.
 const REPO="ballysuisse/ballysuisse.github.io";
 const IMG=/\.(jpe?g|png|webp|gif)$/i;
@@ -262,7 +262,8 @@ function build(paths){
   const map={};
   for(const path of paths){
     const parts=path.split("/");
-    if(parts[0]==="logos"&&parts.length===2&&/\.(svg|png|webp|jpe?g)$/i.test(parts[1])){logos[parts[1].replace(/\.[^.]+$/,"").toLowerCase()]=path;continue}
+    const lf=parts[0]==="logos"&&parts.length===2?parts[1]:parts.length===1?parts[0]:"",lk=lf.replace(/\.[^.]+$/,"").toLowerCase();
+    if(/\.(svg|png|webp)$/i.test(lf)&&STUDIOS.some(x=>x[0]===lk)){logos[lk]=path;continue}
     if(parts[0]!=="images"||parts.length<3||parts.length>4)continue;
     const pk=parts[1],f=parts[parts.length-1];
     const p=map[pk]||(map[pk]={key:pk,title:nice(pk),assets:{},cover:null,about:null});
