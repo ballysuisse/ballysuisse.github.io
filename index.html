@@ -29,13 +29,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap}
-nav .logo{font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
-nav .logo span{color:var(--acc)}
+nav .logo{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;text-decoration:none;margin-right:auto;line-height:1.1}
+nav .logo b{font-weight:800;font-size:27px}
+nav .logo b span{color:var(--acc)}
+nav .logo em{font-style:normal;font-weight:500;font-size:20px;color:var(--mute)}
+@media(max-width:600px){nav .logo{gap:2px 10px}nav .logo b{font-size:22px}nav .logo em{font-size:16px}}
 nav a.l{text-decoration:none;color:var(--mute);font-weight:500}
 nav a.l:hover{color:var(--ink)}
 </style>
 <nav><div class="wrap">
-  <a class="logo" href="#top">Cristian Bulat<span>.</span></a>
+  <a class="logo" href="#top"><b>Cristian Bulat<span>.</span></b><em>Hard-surface artist</em></a>
   <a class="l" href="#work">Work</a>
   <a class="l" href="#about">About</a>
   <a class="l" href="#contact">Contact</a>
@@ -51,7 +54,7 @@ nav a.l:hover{color:var(--ink)}
 .sl{position:relative;flex:1 1 0;overflow:hidden;transform:skewX(-9deg);background:linear-gradient(160deg,#25282d,#16181b);transition:flex-grow .6s ease;outline-offset:-4px}
 .sl:hover,.sl:focus-visible{flex-grow:1.9}
 .sl .im{position:absolute;inset:0 -40%;transform:skewX(9deg)}
-.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease;animation:drift 16s ease-in-out infinite alternate}
+.sl img{position:absolute;top:0;left:0;width:100%;height:143%;object-fit:cover;object-position:50% 0;transform-origin:50% 0;transition:opacity 1.2s ease;animation:drift 16s ease-in-out infinite alternate}
 .sl:nth-child(2n) img{animation-duration:19s;animation-direction:alternate-reverse}
 .sl:nth-child(3n) img{animation-duration:22s}
 @keyframes drift{from{transform:scale(1.08) translateX(-3%)}to{transform:scale(1.16) translateX(3%)}}
@@ -82,8 +85,8 @@ nav a.l:hover{color:var(--ink)}
 .mo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px;aspect-ratio:16/10}
 .mo.one{grid-template-columns:1fr}
 .mo .side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px}
-.mo .c{overflow:hidden;border-radius:6px;background:#2a2f35}
-.mo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mo .c{position:relative;overflow:hidden;border-radius:6px;background:#2a2f35}
+.mo img{position:absolute;top:0;left:0;width:100%;height:143%;object-fit:cover;object-position:50% 0;transform-origin:50% 0;transition:transform .5s}
 .card:hover .mo img{transform:scale(1.05)}
 .card .cap{padding:12px 2px 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .card .cap b{font-weight:800;font-size:19px}
@@ -123,7 +126,7 @@ nav a.l:hover{color:var(--ink)}
     <h3 style="font-size:22px;margin-bottom:8px">Experience</h3>
     <ul class="rows">
       <li><b>3D Artist, Frozen Lake Studios</b><span>2024 – now</span></li>
-      <li><b>Lecturer, Blender &amp; Substance Painter</b><span>2022 – 2025</span></li>
+      <li><b>Lecturer, Ion Creangă State Pedagogical University</b><span>2022 – 2025</span></li>
       <li><b>3D Artist, Magic Media</b><span>2021 – 2024</span></li>
       <li><b>System Administrator, Grafit Holding</b><span>2017 – 2021</span></li>
       <li><b>Telecom Engineer, Moldtelecom</b><span>2016 – 2017</span></li>
@@ -140,10 +143,10 @@ nav a.l:hover{color:var(--ink)}
 #games h3{font-size:22px;margin:48px 0 16px}
 .studios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px 28px;align-items:center}
 .studios div{display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;text-align:center;font-weight:800;font-size:17px;line-height:1.2;color:var(--mute)}
-.studios img{max-height:60px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.78;transition:filter .3s,opacity .3s}
-:root[data-theme=dark] .studios img{filter:brightness(0) invert(1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .studios img{filter:brightness(0) invert(1)}}
-.studios div:hover img{filter:none;opacity:1}
+.studios img{max-height:64px;max-width:100%;width:auto;object-fit:contain;transition:filter .3s,opacity .3s}
+:root[data-theme=dark] .studios img{filter:brightness(0) invert(1);opacity:.9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .studios img{filter:brightness(0) invert(1);opacity:.9}}
+.studios div:hover img{filter:none!important;opacity:1}
 @media(max-width:760px){#games .row{grid-template-columns:1fr}}
 </style>
 <section class="band" id="games"><div class="wrap">
@@ -235,7 +238,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 //   images/<Project>/<Asset>/about.txt     - optional asset description (pipeline notes)
 //   images/<Project>/<image>.jpg           - an asset with a single image, named after the file
 //   images/<Project>/cover.jpg, about.txt  - optional project cover and description
-//   logos/<studio-id>.png or .svg          - optional studio logo, e.g. logos/kalypso-media.png
+//   logos/<studio-id>.png or .svg          - studio logo, e.g. logos/kalypso-media.png
 // Leading numbers ("01 Tropico 7", "2 Building") set the order and are not shown.
 const REPO="ballysuisse/ballysuisse.github.io";
 const IMG=/\.(jpe?g|png|webp|gif)$/i;
@@ -315,7 +318,7 @@ function renderSlices(){
   },3800);
 }
 function renderStudios(){
-  $("studios").innerHTML=STUDIOS.map(([id,name])=>`<div>${logos[id]?`<img src="${esc(url(logos[id]))}" alt="${esc(name)}">`:esc(name)}</div>`).join("");
+  $("studios").innerHTML=STUDIOS.map(([id,name])=>{const src=logos[id]&&url(logos[id]);return `<div>${src?`<img src="${esc(src)}" alt="${esc(name)}" onload="if(this.naturalWidth<this.naturalHeight*1.6)this.style.maxHeight='92px'">`:esc(name)}</div>`}).join("");
 }
 
 async function info(el,path){el.textContent="";if(!path)return;try{const r=await fetch(url(path));if(r.ok)el.textContent=await r.text()}catch(e){}}
@@ -356,6 +359,8 @@ $("prev").onclick=()=>open(idx-1);$("next").onclick=()=>open(idx+1);$("close").o
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")open(idx-1);if(e.key==="ArrowRight")open(idx+1)});
 addEventListener("hashchange",route);
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+if(!location.hash||$(location.hash.slice(1))){history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0)}
 
 async function load(){
   const note=$("note");
