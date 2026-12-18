@@ -57,7 +57,7 @@ nav a.l:hover{color:var(--ink)}
 <header class="band" id="top"><div class="wrap hero">
   <div>
     <h1>Hard-surface 3D artist</h1>
-    <p>Weapons, vehicles, props and environments for games. Shipped work on Crusader Kings III, Destroy All Humans! 2, Railway Empire 2 and Void Breaker.</p>
+    <p>Weapons, vehicles, props and environments for games. Work on Tropico 7, Crusader Kings III, Destroy All Humans! 2 – Reprobed, Railway Empire 2 and Void Breaker.</p>
     <div class="cta"><a class="btn p" href="#work">View work</a><a class="btn" href="#contact">Get in touch</a></div>
     <div class="tags"><span>Blender</span><span>Maya</span><span>Substance Painter</span></div>
   </div>
@@ -134,11 +134,11 @@ nav a.l:hover{color:var(--ink)}
 <section class="band" id="about"><div class="wrap cols">
   <div>
     <h2>About</h2>
-    <p>I'm a 3D artist based in Chișinău, Moldova, specialising in hard-surface assets for games: weapons, vehicles, props and environment pieces, from blockout and high-poly through low-poly, UVs and PBR texturing.</p>
-    <p>Before games I worked as a system administrator and telecom engineer, and I've taught Blender modelling and Substance 3D Painter texturing at university.</p>
+    <p>I'm a 3D artist based in Chișinău, Moldova, specialising in hard-surface assets for games: weapons, vehicles, props and environment pieces. I cover the whole asset pipeline: low, mid and high-poly modelling, UV mapping and optimisation, photorealistic PBR and stylized texturing, and engine integration with lighting and optimisation.</p>
+    <p>I'm an engineer by education (Technical University of Moldova). Before games I worked as a system administrator and telecom engineer, and I taught Blender modelling and Substance 3D Painter texturing at university. In 2023 I represented Moldova and Ringtail Studios at Tokyo Game Show.</p>
     <div class="stats">
       <div><b>5+</b><span>years in game production</span></div>
-      <div><b>4</b><span>shipped titles</span></div>
+      <div><b>5</b><span>game credits</span></div>
     </div>
   </div>
   <div>
@@ -147,12 +147,15 @@ nav a.l:hover{color:var(--ink)}
       <li><b>3D Artist, Frozen Lake Studios</b><span>2024 – now</span></li>
       <li><b>3D Artist, Magic Media</b><span>2021 – 2024</span></li>
       <li><b>Lecturer, Blender &amp; Substance Painter</b><span>2022 – 2025</span></li>
+      <li><b>System Administrator, Grafit Holding</b><span>2017 – 2021</span></li>
+      <li><b>Telecom Engineer, Moldtelecom</b><span>2016 – 2017</span></li>
     </ul>
     <h3 style="font-size:22px;margin:28px 0 8px">Credits</h3>
     <ul class="credits">
-      <li><b>Crusader Kings III</b></li>
-      <li><b>Destroy All Humans! 2</b></li>
-      <li><b>Railway Empire 2</b></li>
+      <li><b>Tropico 7</b><span>Frozen Lake Studios</span></li>
+      <li><b>Crusader Kings III</b><span>Magic Media</span></li>
+      <li><b>Destroy All Humans! 2 – Reprobed</b><span>Magic Media</span></li>
+      <li><b>Railway Empire 2</b><span>Magic Media</span></li>
       <li><b>Void Breaker</b></li>
     </ul>
   </div>
@@ -231,6 +234,9 @@ const url=p=>p.split("/").map(encodeURIComponent).join("/");
 const nice=f=>f.replace(IMG,"").replace(/^\d+[\s._-]*/,"").replace(/[_]+/g," ").trim();
 const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"");
 const byName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"});
+// Grid and project pages get a resized copy from the free wsrv.nl image service; the viewer opens the original.
+// If the service is unavailable the original file is used.
+const pic=(p,w,alt)=>{const o=url(p),s=`https://wsrv.nl/?url=${encodeURIComponent(new URL(o,location.href).href)}&w=${w}&we&q=88&output=jpg`;return `<img src="${esc(s)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(o)}'">`};
 
 let projects=[],shots=[],idx=0;
 const lb=$("lb");
@@ -262,7 +268,7 @@ function build(paths){
 function renderGrid(){
   $("grid").innerHTML=projects.map(p=>{
     const n=p.assets.length;
-    return `<a class="card" href="#${esc(p.id)}"><div class="img"><img src="${esc(url(p.cover))}" alt="${esc(p.title)}" loading="lazy"></div><div class="cap"><b>${esc(p.title)}</b><span>${n} ${n===1?"asset":"assets"}</span></div></a>`;
+    return `<a class="card" href="#${esc(p.id)}"><div class="img">${pic(p.cover,900,p.title)}</div><div class="cap"><b>${esc(p.title)}</b><span>${n} ${n===1?"asset":"assets"}</span></div></a>`;
   }).join("");
 }
 
@@ -272,7 +278,7 @@ async function showProject(p){
   $("pInfo").textContent="";
   shots=[];
   $("pAssets").innerHTML=p.assets.map(a=>{
-    const html=a.shots.map(s=>{shots.push({src:s,cap:a.title});return `<button data-i="${shots.length-1}" aria-label="Open ${esc(a.title)} full screen"><img src="${esc(url(s))}" alt="${esc(a.title)}" loading="lazy"></button>`}).join("");
+    const html=a.shots.map(s=>{shots.push({src:s,cap:a.title});return `<button data-i="${shots.length-1}" aria-label="Open ${esc(a.title)} full screen">${pic(s,2400,a.title)}</button>`}).join("");
     return `<section class="asset"><h3>${esc(a.title)}${a.shots.length>1?`<span>${a.shots.length} renders</span>`:""}</h3><div class="shots">${html}</div></section>`;
   }).join("");
   const i=projects.indexOf(p),prev=projects[i-1],next=projects[i+1];
