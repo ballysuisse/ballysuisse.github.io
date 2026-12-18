@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cristian Bulat portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a hard-surface 3D artist. Visitors browse a filterable gallery of renders (weapons, vehicles, props, environments), open each image full screen, and read the artist's shipped credits, tools and contacts. Light concrete grey with hazard-orange accents and an isometric 3D crate illustration, like an ArtStation-style personal site.">
+<meta name="claude:search" content="A personal portfolio website for a hard-surface 3D artist. Visitors browse project covers, open a project to see each asset with all its renders, view images full screen, and read the artist's credits and contacts. Light concrete grey with hazard-orange accents, like an ArtStation-style personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9e7e2,#141517);--card:light-dark(#f6f5f2,#1d1f22);--ink:light-dark(#121314,#ecebe7);--mute:light-dark(#5d5f63,#a3a5a9);--line:light-dark(#cfccc5,#2c2f33);--acc:light-dark(#e8470f,#ff6a3d);--steel:light-dark(#3c4650,#8b98a5)}
+:root{color-scheme:light dark;--bg:light-dark(#e9e7e2,#141517);--card:light-dark(#f6f5f2,#1d1f22);--ink:light-dark(#121314,#ecebe7);--mute:light-dark(#5d5f63,#a3a5a9);--line:light-dark(#cfccc5,#2c2f33);--acc:light-dark(#e8470f,#ff6a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -19,6 +19,7 @@ img{max-width:100%;display:block}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -40,6 +41,7 @@ nav a.l:hover{color:var(--ink)}
   <a class="l" href="#contact">Contact</a>
 </div></nav>
 
+<div id="home">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(78vh,720px)}
 .hero h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.02em}
@@ -69,32 +71,24 @@ nav a.l:hover{color:var(--ink)}
       <path d="M20 330 L260 450 M80 300 L320 420 M140 270 L380 390 M200 240 L440 360 M260 210 L500 330 M500 330 L260 450 M440 300 L200 420 M380 270 L140 390 M320 240 L80 360 M260 210 L20 330" fill="none"/>
     </g>
     <ellipse cx="262" cy="352" rx="190" ry="62" fill="#000" opacity=".16"/>
-    <!-- body -->
     <path d="M260 90 L430 175 L260 260 L90 175Z" fill="url(#top)"/>
     <path d="M90 175 L260 260 L260 380 L90 295Z" fill="url(#lft)"/>
     <path d="M430 175 L260 260 L260 380 L430 295Z" fill="url(#rgt)"/>
-    <!-- bevel highlights -->
     <path d="M90 175 L260 260 L430 175" fill="none" stroke="#f2f4f6" stroke-width="3"/>
     <path d="M260 260 L260 380" stroke="#c9d0d6" stroke-width="2"/>
-    <!-- lid panel -->
     <path d="M260 118 L380 178 L260 238 L140 178Z" fill="none" stroke="#7d8893" stroke-width="2"/>
     <path d="M260 132 L352 178 L260 224 L168 178Z" fill="#c3cad1"/>
-    <!-- side panels -->
     <path d="M110 205 L240 270 L240 352 L110 287Z" fill="none" stroke="#5a6570" stroke-width="2"/>
     <path d="M280 270 L410 205 L410 287 L280 352Z" fill="none" stroke="#2b3138" stroke-width="2"/>
-    <!-- hazard stripe -->
     <clipPath id="clipr"><path d="M280 300 L410 235 L410 262 L280 327Z"/></clipPath>
     <path d="M280 300 L410 235 L410 262 L280 327Z" fill="var(--acc)"/>
     <g clip-path="url(#clipr)" stroke="#16181b" stroke-width="9">
       <path d="M270 340 L300 280 M300 325 L330 265 M330 310 L360 250 M360 295 L390 235 M390 280 L420 220"/>
     </g>
-    <!-- handles -->
     <path d="M150 248 L200 273 L200 288 L150 263Z" fill="#3a424b"/>
     <path d="M154 252 L196 273" stroke="#a9b2ba" stroke-width="2"/>
-    <!-- bolts -->
     <g fill="#e6e9ec"><circle cx="104" cy="196" r="4"/><circle cx="246" cy="266" r="4"/><circle cx="104" cy="284" r="4"/><circle cx="246" cy="355" r="4"/></g>
     <g fill="#6b7682"><circle cx="416" cy="196" r="4"/><circle cx="274" cy="266" r="4"/><circle cx="416" cy="284" r="4"/><circle cx="274" cy="355" r="4"/></g>
-    <!-- wireframe overlay on one corner -->
     <g stroke="var(--acc)" stroke-width="1.4" fill="none" opacity=".85">
       <path d="M260 90 L430 175 L430 295 L260 380 L90 295 L90 175Z"/>
       <path d="M302 111 L302 141 M345 132 L345 162 M388 154 L388 184" stroke-dasharray="3 4"/>
@@ -106,28 +100,21 @@ nav a.l:hover{color:var(--ink)}
 
 <style>
 #work{border-top:1px solid var(--line)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.head h2{font-size:clamp(32px,4vw,48px)}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;border-radius:4px}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.item{display:block;width:100%;padding:0;border:0;background:var(--card);border-radius:6px;overflow:hidden;text-align:left}
-.item .img{aspect-ratio:4/3;overflow:hidden;background:#2a2f35}
-.item .img>*{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.item:hover .img>*{transform:scale(1.04)}
-.item .cap{padding:12px 14px;display:flex;justify-content:space-between;gap:8px}
-.item .cap b{font-weight:500}
-.item .cap span{color:var(--mute);font-size:14px}
-.note{color:var(--mute);font-size:14px;margin-top:14px}
+#work h2{font-size:clamp(32px,4vw,48px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{display:block;background:var(--card);border-radius:6px;overflow:hidden;text-decoration:none}
+.card .img{aspect-ratio:16/10;overflow:hidden;background:#2a2f35}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .img img{transform:scale(1.04)}
+.card .cap{padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .cap b{font-weight:800;font-size:19px}
+.card .cap span{color:var(--mute);font-size:14px}
+.note{color:var(--mute)}
 </style>
 <section class="band" id="work"><div class="wrap">
-  <div class="head">
-    <h2>Selected work</h2>
-    <div class="filters" id="filters"></div>
-  </div>
+  <h2>Projects</h2>
   <div class="grid" id="grid"></div>
-  <p class="note">Sample tiles — replace them with your own renders.</p>
+  <p class="note" id="note" hidden></p>
 </div></section>
 
 <style>
@@ -175,7 +162,6 @@ nav a.l:hover{color:var(--ink)}
 #contact .box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 #contact h2{font-size:clamp(32px,5vw,56px)}
 #contact p{color:var(--mute);margin:12px 0 0}
-footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:760px){#contact .box{grid-template-columns:1fr}}
 </style>
 <section class="band" id="contact"><div class="wrap box">
@@ -187,18 +173,42 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
     <a class="btn p" href="https://www.linkedin.com/in/cristian-bulat-1ba66b189">LinkedIn</a>
   </div>
 </div></section>
-<footer><div class="wrap">© 2026 Cristian Bulat</div></footer>
+</div>
 
 <style>
-dialog{border:0;padding:0;background:#0d0e10;color:#eee;width:min(96vw,1400px);max-height:94vh;border-radius:6px}
-dialog::backdrop{background:rgba(0,0,0,.85)}
-.lb{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.lb .img{display:flex;align-items:center;justify-content:center;max-height:82vh;aspect-ratio:4/3;width:100%}
-.lb .img>*{max-width:100%;max-height:82vh;width:100%;height:100%;object-fit:contain}
+#project .back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-weight:500}
+#project .back:hover{color:var(--ink)}
+#project h2{font-size:clamp(36px,5vw,64px);margin:8px 0 12px}
+#pInfo{color:var(--mute);max-width:46em;white-space:pre-line;margin:0 0 8px}
+.asset{margin-top:clamp(32px,5vw,64px)}
+.asset h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
+.asset h3 span{font-size:14px;font-weight:400;color:var(--mute)}
+.shots{display:grid;gap:12px}
+.shots button{padding:0;border:0;background:#000;border-radius:4px;overflow:hidden;cursor:zoom-in}
+.shots img{width:100%;height:auto}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.next a{text-decoration:none;font-weight:800;font-size:20px;min-height:44px;display:inline-flex;align-items:center}
+.next a span{color:var(--mute);font-weight:400;font-size:14px;margin-right:8px}
+</style>
+<section class="band" id="project" hidden><div class="wrap">
+  <a class="back" href="#work">← All projects</a>
+  <h2 id="pTitle"></h2>
+  <p id="pInfo"></p>
+  <div id="pAssets"></div>
+  <div class="next" id="pNext"></div>
+</div></section>
+
+<style>
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+dialog{border:0;padding:0;background:#0d0e10;color:#eee;max-width:96vw;max-height:96vh;border-radius:6px}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+.lb .img{display:flex;justify-content:center;background:#000}
+.lb .img img{max-width:96vw;max-height:84vh;width:auto;height:auto}
 .lb .bar{display:flex;align-items:center;gap:10px;padding:10px 14px}
 .lb .bar b{margin-right:auto;font-weight:500}
 .lb button{min-width:44px;min-height:44px;background:#222;border:0;border-radius:4px}
 </style>
+<footer><div class="wrap">© 2026 Cristian Bulat</div></footer>
 <dialog id="lb" aria-label="Image viewer"><div class="lb">
   <div class="img" id="lbImg"></div>
   <div class="bar"><b id="lbCap"></b><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><button id="close" aria-label="Close">✕</button></div>
@@ -206,47 +216,96 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
 
 <script>
 {
-// ---- Edit your projects here. Put renders in an "images" folder and set img: "images/file.jpg" ----
-const projects=[
-  {title:"Sci-fi cargo crate",cat:"Props"},
-  {title:"Assault rifle",cat:"Weapons"},
-  {title:"Armoured rover",cat:"Vehicles"},
-  {title:"Industrial hangar",cat:"Environment"},
-  {title:"Heavy pistol",cat:"Weapons"},
-  {title:"Fuel canister set",cat:"Props"},
-  {title:"Cargo truck",cat:"Vehicles"},
-  {title:"Rail depot",cat:"Environment"},
-];
+// The site reads the folder images/ of this repository:
+//   images/<Project>/<Asset>/<render>.jpg   - an asset with one or more renders
+//   images/<Project>/<render>.jpg           - an asset with a single render, named after the file
+//   images/<Project>/cover.jpg              - optional project cover (else the first render)
+//   images/<Project>/about.txt              - optional project description
+// Leading numbers ("01 Tropico 7", "2 Building") set the order and are not shown.
+const REPO="ballysuisse/ballysuisse.github.io";
+const IMG=/\.(jpe?g|png|webp|gif)$/i;
 
-const shapes={
-  Weapons:'<path d="M60 160 L250 160 L262 150 L330 150 L330 166 L300 172 L290 196 L262 196 L254 176 L170 176 L150 214 L112 214 L126 176 L60 176Z" fill="#8e99a4"/><path d="M60 160 L330 150" stroke="#d6dbe0" stroke-width="3"/><rect x="180" y="140" width="60" height="10" fill="#5a6570"/>',
-  Vehicles:'<path d="M80 190 L110 140 L250 140 L290 170 L330 175 L330 205 L80 205Z" fill="#8e99a4"/><path d="M118 148 L240 148 L262 168 L118 168Z" fill="#3a424b"/><circle cx="130" cy="210" r="24" fill="#2b3138"/><circle cx="280" cy="210" r="24" fill="#2b3138"/><circle cx="130" cy="210" r="9" fill="#a9b2ba"/><circle cx="280" cy="210" r="9" fill="#a9b2ba"/>',
-  Props:'<path d="M200 90 L290 135 L200 180 L110 135Z" fill="#c3cad1"/><path d="M110 135 L200 180 L200 245 L110 200Z" fill="#7d8893"/><path d="M290 135 L200 180 L200 245 L290 200Z" fill="#4a535d"/><path d="M200 205 L290 160 L290 175 L200 220Z" fill="var(--acc)"/>',
-  Environment:'<path d="M40 230 L40 150 L120 110 L200 150 L200 230Z" fill="#7d8893"/><path d="M200 230 L200 120 L300 120 L300 230Z" fill="#4a535d"/><path d="M300 230 L300 170 L360 170 L360 230Z" fill="#8e99a4"/><g fill="#d6dbe0"><rect x="215" y="135" width="18" height="12"/><rect x="245" y="135" width="18" height="12"/><rect x="275" y="135" width="14" height="12"/><rect x="215" y="160" width="18" height="12"/><rect x="245" y="160" width="18" height="12"/></g><rect x="90" y="180" width="60" height="50" fill="#2b3138"/>'
-};
-const ph=c=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414a"/><stop offset="1" stop-color="#1c1f23"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${c})"/><g stroke="#ffffff14">${Array.from({length:9},(_,i)=>`<path d="M0 ${240+i*8} H400"/>`).join('')}</g><ellipse cx="200" cy="232" rx="150" ry="14" fill="#0006"/>${shapes[c]||''}</svg>`;
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const media=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`:ph(p.cat);
-
-const cats=["All",...new Set(projects.map(p=>p.cat))];
-let cur="All",shown=[],idx=0;
 const $=id=>document.getElementById(id);
-const fil=$("filters"),grid=$("grid"),lb=$("lb");
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const url=p=>p.split("/").map(encodeURIComponent).join("/");
+const nice=f=>f.replace(IMG,"").replace(/^\d+[\s._-]*/,"").replace(/[_]+/g," ").trim();
+const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"");
+const byName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"});
 
-function renderFilters(){fil.innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}</button>`).join('')}
-function renderGrid(){
-  shown=projects.filter(p=>cur==="All"||p.cat===cur);
-  grid.innerHTML=shown.map((p,i)=>`<button class="item" data-i="${i}"><div class="img">${media(p)}</div><div class="cap"><b>${esc(p.title)}</b><span>${esc(p.cat)}</span></div></button>`).join('');
+let projects=[],shots=[],idx=0;
+const lb=$("lb");
+
+function build(paths){
+  const map={};
+  for(const path of paths){
+    const parts=path.split("/");
+    if(parts[0]!=="images"||parts.length<3)continue;
+    const pk=parts[1];
+    const p=map[pk]||(map[pk]={key:pk,title:nice(pk),assets:{},cover:null,about:null});
+    if(parts.length===3){
+      const f=parts[2];
+      if(/^cover\./i.test(f)&&IMG.test(f))p.cover=path;
+      else if(/^about\.txt$/i.test(f))p.about=path;
+      else if(IMG.test(f))(p.assets[f]={key:f,title:nice(f),shots:[]}).shots.push(path);
+    }else if(parts.length===4&&IMG.test(parts[3])){
+      const ak=parts[2];
+      (p.assets[ak]||(p.assets[ak]={key:ak,title:nice(ak),shots:[]})).shots.push(path);
+    }
+  }
+  return Object.values(map).map(p=>{
+    const assets=Object.values(p.assets).sort((a,b)=>byName(a.key,b.key));
+    assets.forEach(a=>a.shots.sort(byName));
+    return{...p,id:slug(p.title),assets,cover:p.cover||assets[0]?.shots[0]};
+  }).filter(p=>p.assets.length).sort((a,b)=>byName(a.key,b.key));
 }
-function open(i){idx=(i+shown.length)%shown.length;const p=shown[idx];$("lbImg").innerHTML=media(p);$("lbCap").textContent=p.title;if(!lb.open)lb.showModal()}
 
-fil.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;renderFilters();renderGrid()});
-grid.addEventListener("click",e=>{const b=e.target.closest(".item");if(b)open(+b.dataset.i)});
+function renderGrid(){
+  $("grid").innerHTML=projects.map(p=>{
+    const n=p.assets.length;
+    return `<a class="card" href="#${esc(p.id)}"><div class="img"><img src="${esc(url(p.cover))}" alt="${esc(p.title)}" loading="lazy"></div><div class="cap"><b>${esc(p.title)}</b><span>${n} ${n===1?"asset":"assets"}</span></div></a>`;
+  }).join("");
+}
+
+async function showProject(p){
+  $("home").hidden=true;$("project").hidden=false;
+  $("pTitle").textContent=p.title;
+  $("pInfo").textContent="";
+  shots=[];
+  $("pAssets").innerHTML=p.assets.map(a=>{
+    const html=a.shots.map(s=>{shots.push({src:s,cap:a.title});return `<button data-i="${shots.length-1}" aria-label="Open ${esc(a.title)} full screen"><img src="${esc(url(s))}" alt="${esc(a.title)}" loading="lazy"></button>`}).join("");
+    return `<section class="asset"><h3>${esc(a.title)}${a.shots.length>1?`<span>${a.shots.length} renders</span>`:""}</h3><div class="shots">${html}</div></section>`;
+  }).join("");
+  const i=projects.indexOf(p),prev=projects[i-1],next=projects[i+1];
+  $("pNext").innerHTML=(prev?`<a href="#${esc(prev.id)}"><span>←</span>${esc(prev.title)}</a>`:"<i></i>")+(next?`<a href="#${esc(next.id)}">${esc(next.title)}<span style="margin:0 0 0 8px">→</span></a>`:"");
+  scrollTo(0,0);
+  if(p.about){try{const r=await fetch(url(p.about));if(r.ok)$("pInfo").textContent=await r.text()}catch(e){}}
+}
+
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const p=projects.find(x=>x.id===id);
+  if(p)showProject(p);
+  else if($("home").hidden){$("project").hidden=true;$("home").hidden=false;const t=$(id);if(t)t.scrollIntoView();else scrollTo(0,0)}
+}
+
+function open(i){idx=(i+shots.length)%shots.length;const s=shots[idx];$("lbImg").innerHTML=`<img src="${esc(url(s.src))}" alt="${esc(s.cap)}">`;$("lbCap").textContent=`${s.cap} · ${idx+1} / ${shots.length}`;if(!lb.open)lb.showModal()}
+$("pAssets").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)open(+b.dataset.i)});
 $("prev").onclick=()=>open(idx-1);$("next").onclick=()=>open(idx+1);$("close").onclick=()=>lb.close();
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")open(idx-1);if(e.key==="ArrowRight")open(idx+1)});
+addEventListener("hashchange",route);
 
-renderFilters();renderGrid();
+async function load(){
+  const note=$("note");
+  try{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`);
+    if(!r.ok)throw 0;
+    projects=build(((await r.json()).tree||[]).filter(f=>f.type==="blob").map(f=>f.path));
+    if(!projects.length){note.textContent="New projects are coming soon.";note.hidden=false}
+  }catch(e){note.textContent="The projects couldn't load. Please refresh the page in a minute.";note.hidden=false}
+  renderGrid();route();
+}
+load();
 }
 </script>
 </body>
