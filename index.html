@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cristian Bulat portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a hard-surface 3D artist. Visitors browse project covers, open a project to see each asset with all its renders, view images full screen, and read the artist's credits and contacts. Light concrete grey with hazard-orange accents, like an ArtStation-style personal site.">
+<meta name="claude:search" content="A personal portfolio website for a hard-surface 3D artist. A full-width banner of slanted, slowly drifting slices of the artist's renders opens the page; visitors browse projects as a large image with small previews, open each asset to see its renders and pipeline shots, and read credits, studios and contacts. Light concrete grey with hazard-orange accents, like an ArtStation-style personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
@@ -43,76 +43,55 @@ nav a.l:hover{color:var(--ink)}
 
 <div id="home">
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(78vh,720px)}
-.hero h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.02em}
-.hero p{font-size:18px;color:var(--mute);max-width:34em;margin:20px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:500;text-decoration:none;border:2px solid var(--ink)}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
-.tags span{border:1px solid var(--line);padding:4px 12px;border-radius:99px;font-size:14px;color:var(--mute)}
-.hero svg{width:100%;height:auto}
-@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero svg{max-width:440px;margin:auto}}
+#top{position:relative;background:#0f1012;color:#f1efea;overflow:hidden}
+.slices{display:flex;gap:8px;height:clamp(380px,72vh,680px);margin-inline:-7vw;background:#0f1012}
+.sl{position:relative;flex:1 1 0;overflow:hidden;transform:skewX(-9deg);background:linear-gradient(160deg,#25282d,#16181b);transition:flex-grow .6s ease;outline-offset:-4px}
+.sl:hover,.sl:focus-visible{flex-grow:1.9}
+.sl .im{position:absolute;inset:0 -40%;transform:skewX(9deg)}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease;animation:drift 16s ease-in-out infinite alternate}
+.sl:nth-child(2n) img{animation-duration:19s;animation-direction:alternate-reverse}
+.sl:nth-child(3n) img{animation-duration:22s}
+@keyframes drift{from{transform:scale(1.08) translateX(-3%)}to{transform:scale(1.16) translateX(3%)}}
+.intro{position:absolute;left:0;right:0;bottom:0;padding:clamp(80px,14vh,160px) max(5vw,16px) clamp(28px,5vh,56px);background:linear-gradient(to top,rgba(10,11,12,.92) 30%,rgba(10,11,12,0));pointer-events:none}
+.intro a{pointer-events:auto}
+.intro h1{font-size:clamp(40px,6vw,80px);letter-spacing:-.02em}
+.intro p{font-size:18px;color:#c9c7c1;max-width:36em;margin:14px 0 24px}
+.intro .btn{border-color:#f1efea}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tags span{border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:99px;font-size:14px;color:#d6d4ce}
+@media(max-width:760px){.slices{height:340px;gap:5px}.intro{position:static;padding:24px 16px 32px;background:#0f1012}}
 </style>
-<header class="band" id="top"><div class="wrap hero">
-  <div>
+<header id="top">
+  <div class="slices" id="slices" aria-label="Slices of selected renders"></div>
+  <div class="intro"><div class="wrap">
     <h1>Hard-surface 3D artist</h1>
-    <p>Weapons, vehicles, props and environments for games. Work on Tropico 7, Crusader Kings III, Destroy All Humans! 2 – Reprobed, Railway Empire 2 and Void Breaker.</p>
-    <div class="cta"><a class="btn p" href="#work">View work</a><a class="btn" href="#contact">Get in touch</a></div>
-    <div class="tags"><span>Blender</span><span>Maya</span><span>Substance Painter</span></div>
-  </div>
-  <svg viewBox="0 0 520 440" role="img" aria-label="Isometric sci-fi cargo crate with wireframe edges">
-    <defs>
-      <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dde1"/><stop offset="1" stop-color="#aeb6be"/></linearGradient>
-      <linearGradient id="lft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e99a4"/><stop offset="1" stop-color="#6b7682"/></linearGradient>
-      <linearGradient id="rgt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57616c"/><stop offset="1" stop-color="#3a424b"/></linearGradient>
-    </defs>
-    <g stroke="var(--line)" stroke-width="1" opacity=".9">
-      <path d="M20 330 L260 450 M80 300 L320 420 M140 270 L380 390 M200 240 L440 360 M260 210 L500 330 M500 330 L260 450 M440 300 L200 420 M380 270 L140 390 M320 240 L80 360 M260 210 L20 330" fill="none"/>
-    </g>
-    <ellipse cx="262" cy="352" rx="190" ry="62" fill="#000" opacity=".16"/>
-    <path d="M260 90 L430 175 L260 260 L90 175Z" fill="url(#top)"/>
-    <path d="M90 175 L260 260 L260 380 L90 295Z" fill="url(#lft)"/>
-    <path d="M430 175 L260 260 L260 380 L430 295Z" fill="url(#rgt)"/>
-    <path d="M90 175 L260 260 L430 175" fill="none" stroke="#f2f4f6" stroke-width="3"/>
-    <path d="M260 260 L260 380" stroke="#c9d0d6" stroke-width="2"/>
-    <path d="M260 118 L380 178 L260 238 L140 178Z" fill="none" stroke="#7d8893" stroke-width="2"/>
-    <path d="M260 132 L352 178 L260 224 L168 178Z" fill="#c3cad1"/>
-    <path d="M110 205 L240 270 L240 352 L110 287Z" fill="none" stroke="#5a6570" stroke-width="2"/>
-    <path d="M280 270 L410 205 L410 287 L280 352Z" fill="none" stroke="#2b3138" stroke-width="2"/>
-    <clipPath id="clipr"><path d="M280 300 L410 235 L410 262 L280 327Z"/></clipPath>
-    <path d="M280 300 L410 235 L410 262 L280 327Z" fill="var(--acc)"/>
-    <g clip-path="url(#clipr)" stroke="#16181b" stroke-width="9">
-      <path d="M270 340 L300 280 M300 325 L330 265 M330 310 L360 250 M360 295 L390 235 M390 280 L420 220"/>
-    </g>
-    <path d="M150 248 L200 273 L200 288 L150 263Z" fill="#3a424b"/>
-    <path d="M154 252 L196 273" stroke="#a9b2ba" stroke-width="2"/>
-    <g fill="#e6e9ec"><circle cx="104" cy="196" r="4"/><circle cx="246" cy="266" r="4"/><circle cx="104" cy="284" r="4"/><circle cx="246" cy="355" r="4"/></g>
-    <g fill="#6b7682"><circle cx="416" cy="196" r="4"/><circle cx="274" cy="266" r="4"/><circle cx="416" cy="284" r="4"/><circle cx="274" cy="355" r="4"/></g>
-    <g stroke="var(--acc)" stroke-width="1.4" fill="none" opacity=".85">
-      <path d="M260 90 L430 175 L430 295 L260 380 L90 295 L90 175Z"/>
-      <path d="M302 111 L302 141 M345 132 L345 162 M388 154 L388 184" stroke-dasharray="3 4"/>
-    </g>
-    <g fill="var(--acc)"><circle cx="260" cy="90" r="5"/><circle cx="430" cy="175" r="5"/><circle cx="430" cy="295" r="5"/><circle cx="90" cy="175" r="5"/></g>
-    <text x="440" y="168" font-size="13" fill="var(--mute)" font-family="Archivo">bevel 2 seg</text>
-  </svg>
-</div></header>
+    <p>Weapons, vehicles, props and environments for games published by Kalypso Media, Paradox Interactive, THQ Nordic, Ubisoft and others.</p>
+    <div class="cta"><a class="btn p" href="#work">View work</a><a class="btn" href="#contact" style="color:#f1efea">Get in touch</a></div>
+    <div class="tags"><span>Blender</span><span>Maya</span><span>Substance 3D Painter</span><span>RizomUV</span><span>Unreal Engine</span><span>Unity</span></div>
+  </div></div>
+</header>
 
 <style>
 #work{border-top:1px solid var(--line)}
-#work h2{font-size:clamp(32px,4vw,48px);margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.card{display:block;background:var(--card);border-radius:6px;overflow:hidden;text-decoration:none}
-.card .img{aspect-ratio:16/10;overflow:hidden;background:#2a2f35}
-.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.card:hover .img img{transform:scale(1.04)}
-.card .cap{padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec{font-size:clamp(32px,4vw,48px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:36px 20px}
+.card{display:block;text-decoration:none}
+.mo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px;aspect-ratio:16/10}
+.mo.one{grid-template-columns:1fr}
+.mo .side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px}
+.mo .c{overflow:hidden;border-radius:6px;background:#2a2f35}
+.mo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .mo img{transform:scale(1.05)}
+.card .cap{padding:12px 2px 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .card .cap b{font-weight:800;font-size:19px}
-.card .cap span{color:var(--mute);font-size:14px}
+.card .cap span{color:var(--mute);font-size:14px;white-space:nowrap}
 .note{color:var(--mute)}
 </style>
 <section class="band" id="work"><div class="wrap">
-  <h2>Projects</h2>
+  <h2 class="sec">Projects</h2>
   <div class="grid" id="grid"></div>
   <p class="note" id="note" hidden></p>
 </div></section>
@@ -120,12 +99,11 @@ nav a.l:hover{color:var(--ink)}
 <style>
 #about{background:var(--ink);color:var(--bg)}
 #about .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
-#about h2{font-size:clamp(32px,4vw,48px);margin-bottom:20px}
 #about p{max-width:36em;opacity:.85}
-.credits{list-style:none;margin:0;padding:0}
-.credits li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);flex-wrap:wrap}
-.credits b{font-weight:500}
-.credits span{opacity:.7;font-size:15px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);flex-wrap:wrap}
+.rows b{font-weight:500}
+.rows span{opacity:.7;font-size:15px}
 .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:32px}
 .stats b{display:block;font-size:44px;font-weight:800;color:var(--acc);line-height:1}
 .stats span{font-size:14px;opacity:.75}
@@ -133,35 +111,55 @@ nav a.l:hover{color:var(--ink)}
 </style>
 <section class="band" id="about"><div class="wrap cols">
   <div>
-    <h2>About</h2>
+    <h2 class="sec">About</h2>
     <p>I'm a 3D artist based in Chișinău, Moldova, specialising in hard-surface assets for games: weapons, vehicles, props and environment pieces. I cover the whole asset pipeline: low, mid and high-poly modelling, UV mapping and optimisation, photorealistic PBR and stylized texturing, and engine integration with lighting and optimisation.</p>
-    <p>I'm an engineer by education (Technical University of Moldova). Before games I worked as a system administrator and telecom engineer, and I taught Blender modelling and Substance 3D Painter texturing at university. In 2023 I represented Moldova and Ringtail Studios at Tokyo Game Show.</p>
+    <p>I'm an engineer by education (Technical University of Moldova). I taught myself 3D while working as a system administrator and telecom engineer, building on the CAD modelling I learned at university. Later I taught Blender modelling and Substance 3D Painter texturing at university myself, and in 2023 I represented Moldova and Ringtail Studios at Tokyo Game Show.</p>
     <div class="stats">
       <div><b>5+</b><span>years in game production</span></div>
-      <div><b>5</b><span>game credits</span></div>
+      <div><b>7</b><span>games worked on</span></div>
     </div>
   </div>
   <div>
     <h3 style="font-size:22px;margin-bottom:8px">Experience</h3>
-    <ul class="credits">
+    <ul class="rows">
       <li><b>3D Artist, Frozen Lake Studios</b><span>2024 – now</span></li>
-      <li><b>3D Artist, Magic Media</b><span>2021 – 2024</span></li>
       <li><b>Lecturer, Blender &amp; Substance Painter</b><span>2022 – 2025</span></li>
+      <li><b>3D Artist, Magic Media</b><span>2021 – 2024</span></li>
       <li><b>System Administrator, Grafit Holding</b><span>2017 – 2021</span></li>
       <li><b>Telecom Engineer, Moldtelecom</b><span>2016 – 2017</span></li>
-    </ul>
-    <h3 style="font-size:22px;margin:28px 0 8px">Credits</h3>
-    <ul class="credits">
-      <li><b>Tropico 7</b><span>Frozen Lake Studios</span></li>
-      <li><b>Crusader Kings III</b><span>Magic Media</span></li>
-      <li><b>Destroy All Humans! 2 – Reprobed</b><span>Magic Media</span></li>
-      <li><b>Railway Empire 2</b><span>Magic Media</span></li>
-      <li><b>Void Breaker</b></li>
     </ul>
   </div>
 </div></section>
 
 <style>
+#games .list{display:grid;gap:0;border-top:1px solid var(--line)}
+#games .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,.8fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+#games .row b{font-size:18px;font-weight:800}
+#games .row span{color:var(--mute)}
+#games .row em{font-style:normal;font-size:14px;color:var(--acc);font-weight:500}
+#games h3{font-size:22px;margin:48px 0 16px}
+.studios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.studios div{display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px;background:var(--card);border-radius:6px;text-align:center;font-weight:800;font-size:17px;line-height:1.2}
+.studios img{max-height:56px;max-width:100%;width:auto;object-fit:contain}
+@media(max-width:760px){#games .row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="games"><div class="wrap">
+  <h2 class="sec">Games</h2>
+  <div class="list">
+    <div class="row"><b>Tropico 7</b><span>Gaming Minds Studios · Kalypso Media</span><span>Frozen Lake Studios <em>· Jan 2027</em></span></div>
+    <div class="row"><b>Crusader Kings III</b><span>Paradox Development Studio · Paradox Interactive</span><span>Magic Media</span></div>
+    <div class="row"><b>Destroy All Humans! 2 – Reprobed</b><span>Black Forest Games · THQ Nordic</span><span>Magic Media</span></div>
+    <div class="row"><b>Railway Empire 2</b><span>Gaming Minds Studios · Kalypso Media</span><span>Magic Media</span></div>
+    <div class="row"><b>Beyond Good &amp; Evil – 20th Anniversary Edition</b><span>Virtuos, Ubisoft Montpellier · Ubisoft</span><span>Magic Media</span></div>
+    <div class="row"><b>TMNT: The Last Ronin</b><span>Black Forest Games · THQ Nordic</span><span>Magic Media</span></div>
+    <div class="row"><b>Void Breaker</b><span>Stubby Games · Playstack</span><span>Magic Media</span></div>
+  </div>
+  <h3>Studios and publishers</h3>
+  <div class="studios" id="studios"></div>
+</div></section>
+
+<style>
+#contact{border-top:1px solid var(--line)}
 #contact .box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 #contact h2{font-size:clamp(32px,5vw,56px)}
 #contact p{color:var(--mute);margin:12px 0 0}
@@ -170,35 +168,43 @@ nav a.l:hover{color:var(--ink)}
 <section class="band" id="contact"><div class="wrap box">
   <div>
     <h2>Open to new projects</h2>
-    <p>Remote, hybrid or relocation. The fastest way to reach me is LinkedIn.</p>
+    <p>Remote, hybrid or relocation. Write to bulatcristi@gmail.com or message me on LinkedIn.</p>
   </div>
   <div class="cta">
-    <a class="btn p" href="https://www.linkedin.com/in/cristian-bulat-1ba66b189">LinkedIn</a>
+    <a class="btn p" href="mailto:bulatcristi@gmail.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/cristian-bulat-1ba66b189">LinkedIn</a>
   </div>
 </div></section>
 </div>
 
 <style>
-#project .back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-weight:500}
-#project .back:hover{color:var(--ink)}
-#project h2{font-size:clamp(36px,5vw,64px);margin:8px 0 12px}
-#pInfo{color:var(--mute);max-width:46em;white-space:pre-line;margin:0 0 8px}
-.asset{margin-top:clamp(32px,5vw,64px)}
-.asset h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
-.asset h3 span{font-size:14px;font-weight:400;color:var(--mute)}
-.shots{display:grid;gap:12px}
-.shots button{padding:0;border:0;background:#000;border-radius:4px;overflow:hidden;cursor:zoom-in}
+.page .back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-weight:500}
+.page .back:hover{color:var(--ink)}
+.page h2{font-size:clamp(36px,5vw,64px);margin:8px 0 12px}
+.info{color:var(--mute);max-width:46em;white-space:pre-line;margin:0 0 24px}
+.shots{display:grid;gap:20px}
+.shots figure{margin:0}
+.shots button{display:block;width:100%;padding:0;border:0;background:#000;border-radius:4px;overflow:hidden;cursor:zoom-in}
 .shots img{width:100%;height:auto}
+.shots figcaption{color:var(--mute);font-size:15px;margin-top:8px}
 .next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
-.next a{text-decoration:none;font-weight:800;font-size:20px;min-height:44px;display:inline-flex;align-items:center}
-.next a span{color:var(--mute);font-weight:400;font-size:14px;margin-right:8px}
+.next a{text-decoration:none;font-weight:800;font-size:20px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.next a span{color:var(--mute);font-weight:400;font-size:14px}
 </style>
-<section class="band" id="project" hidden><div class="wrap">
+<section class="band page" id="project" hidden><div class="wrap">
   <a class="back" href="#work">← All projects</a>
   <h2 id="pTitle"></h2>
-  <p id="pInfo"></p>
-  <div id="pAssets"></div>
+  <p class="info" id="pInfo"></p>
+  <div class="grid" id="pAssets"></div>
   <div class="next" id="pNext"></div>
+</div></section>
+
+<section class="band page" id="asset" hidden><div class="wrap">
+  <a class="back" id="aBack" href="#work"></a>
+  <h2 id="aTitle"></h2>
+  <p class="info" id="aInfo"></p>
+  <div class="shots" id="aShots"></div>
+  <div class="next" id="aNext"></div>
 </div></section>
 
 <style>
@@ -220,13 +226,17 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 <script>
 {
 // The site reads the folder images/ of this repository:
-//   images/<Project>/<Asset>/<render>.jpg   - an asset with one or more renders
-//   images/<Project>/<render>.jpg           - an asset with a single render, named after the file
-//   images/<Project>/cover.jpg              - optional project cover (else the first render)
-//   images/<Project>/about.txt              - optional project description
+//   images/<Project>/<Asset>/<image>.jpg   - images of an asset: renders, wireframe, UVs...
+//                                            "02 Wireframe.jpg" shows the caption "Wireframe"
+//   images/<Project>/<Asset>/cover.jpg     - optional asset preview (else the first image)
+//   images/<Project>/<Asset>/about.txt     - optional asset description (pipeline notes)
+//   images/<Project>/<image>.jpg           - an asset with a single image, named after the file
+//   images/<Project>/cover.jpg, about.txt  - optional project cover and description
+//   logos/<studio-id>.png or .svg          - optional studio logo, e.g. logos/kalypso-media.png
 // Leading numbers ("01 Tropico 7", "2 Building") set the order and are not shown.
 const REPO="ballysuisse/ballysuisse.github.io";
 const IMG=/\.(jpe?g|png|webp|gif)$/i;
+const STUDIOS=[["kalypso-media","Kalypso Media"],["gaming-minds-studios","Gaming Minds Studios"],["paradox-interactive","Paradox Interactive"],["thq-nordic","THQ Nordic"],["black-forest-games","Black Forest Games"],["ubisoft","Ubisoft"],["virtuos","Virtuos"],["playstack","Playstack"],["stubby-games","Stubby Games"]];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -234,68 +244,100 @@ const url=p=>p.split("/").map(encodeURIComponent).join("/");
 const nice=f=>f.replace(IMG,"").replace(/^\d+[\s._-]*/,"").replace(/[_]+/g," ").trim();
 const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"");
 const byName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"});
-// Grid and project pages get a resized copy from the free wsrv.nl image service; the viewer opens the original.
+// Previews come resized from the free wsrv.nl image service; the viewer opens the original.
 // If the service is unavailable the original file is used.
 const pic=(p,w,alt)=>{const o=url(p),s=`https://wsrv.nl/?url=${encodeURIComponent(new URL(o,location.href).href)}&w=${w}&we&q=88&output=jpg`;return `<img src="${esc(s)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(o)}'">`};
+const count=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
 
-let projects=[],shots=[],idx=0;
+let projects=[],logos={},shots=[],idx=0;
 const lb=$("lb");
 
 function build(paths){
   const map={};
   for(const path of paths){
     const parts=path.split("/");
-    if(parts[0]!=="images"||parts.length<3)continue;
-    const pk=parts[1];
+    if(parts[0]==="logos"&&parts.length===2&&/\.(svg|png|webp|jpe?g)$/i.test(parts[1])){logos[parts[1].replace(/\.[^.]+$/,"").toLowerCase()]=path;continue}
+    if(parts[0]!=="images"||parts.length<3||parts.length>4)continue;
+    const pk=parts[1],f=parts[parts.length-1];
     const p=map[pk]||(map[pk]={key:pk,title:nice(pk),assets:{},cover:null,about:null});
     if(parts.length===3){
-      const f=parts[2];
       if(/^cover\./i.test(f)&&IMG.test(f))p.cover=path;
       else if(/^about\.txt$/i.test(f))p.about=path;
-      else if(IMG.test(f))(p.assets[f]={key:f,title:nice(f),shots:[]}).shots.push(path);
-    }else if(parts.length===4&&IMG.test(parts[3])){
+      else if(IMG.test(f))p.assets[f]={key:f,title:nice(f),cover:null,about:null,shots:[path]};
+    }else{
       const ak=parts[2];
-      (p.assets[ak]||(p.assets[ak]={key:ak,title:nice(ak),shots:[]})).shots.push(path);
+      const a=p.assets[ak]||(p.assets[ak]={key:ak,title:nice(ak),cover:null,about:null,shots:[]});
+      if(/^cover\./i.test(f)&&IMG.test(f))a.cover=path;
+      else if(/^about\.txt$/i.test(f))a.about=path;
+      else if(IMG.test(f))a.shots.push(path);
     }
   }
   return Object.values(map).map(p=>{
-    const assets=Object.values(p.assets).sort((a,b)=>byName(a.key,b.key));
-    assets.forEach(a=>a.shots.sort(byName));
-    return{...p,id:slug(p.title),assets,cover:p.cover||assets[0]?.shots[0]};
+    const assets=Object.values(p.assets).filter(a=>a.shots.length).sort((a,b)=>byName(a.key,b.key));
+    assets.forEach(a=>{a.shots.sort(byName);a.id=slug(a.title);a.cover=a.cover||a.shots[0]});
+    return{...p,id:slug(p.title),assets,cover:p.cover||assets[0]?.cover};
   }).filter(p=>p.assets.length).sort((a,b)=>byName(a.key,b.key));
 }
 
+// A card: one large image and up to three small ones beside it
+function card(href,title,label,main,extra){
+  const small=[...new Set(extra)].filter(s=>s&&s!==main).slice(0,3);
+  return `<a class="card" href="${esc(href)}"><div class="mo${small.length?"":" one"}"><div class="c">${pic(main,1200,title)}</div>${small.length?`<div class="side" style="grid-template-rows:repeat(${small.length},minmax(0,1fr))">${small.map(s=>`<div class="c">${pic(s,420,title)}</div>`).join("")}</div>`:""}</div><div class="cap"><b>${esc(title)}</b><span>${esc(label)}</span></div></a>`;
+}
 function renderGrid(){
-  $("grid").innerHTML=projects.map(p=>{
-    const n=p.assets.length;
-    return `<a class="card" href="#${esc(p.id)}"><div class="img">${pic(p.cover,900,p.title)}</div><div class="cap"><b>${esc(p.title)}</b><span>${n} ${n===1?"asset":"assets"}</span></div></a>`;
-  }).join("");
+  $("grid").innerHTML=projects.map(p=>card("#"+p.id,p.title,count(p.assets.length,"asset"),p.cover,[...p.assets.map(a=>a.cover),...p.assets.flatMap(a=>a.shots)])).join("");
 }
 
-async function showProject(p){
-  $("home").hidden=true;$("project").hidden=false;
-  $("pTitle").textContent=p.title;
-  $("pInfo").textContent="";
-  shots=[];
-  $("pAssets").innerHTML=p.assets.map(a=>{
-    const html=a.shots.map(s=>{shots.push({src:s,cap:a.title});return `<button data-i="${shots.length-1}" aria-label="Open ${esc(a.title)} full screen">${pic(s,2400,a.title)}</button>`}).join("");
-    return `<section class="asset"><h3>${esc(a.title)}${a.shots.length>1?`<span>${a.shots.length} renders</span>`:""}</h3><div class="shots">${html}</div></section>`;
-  }).join("");
-  const i=projects.indexOf(p),prev=projects[i-1],next=projects[i+1];
-  $("pNext").innerHTML=(prev?`<a href="#${esc(prev.id)}"><span>←</span>${esc(prev.title)}</a>`:"<i></i>")+(next?`<a href="#${esc(next.id)}">${esc(next.title)}<span style="margin:0 0 0 8px">→</span></a>`:"");
-  scrollTo(0,0);
-  if(p.about){try{const r=await fetch(url(p.about));if(r.ok)$("pInfo").textContent=await r.text()}catch(e){}}
+// Hero: slanted slices of renders that drift and swap now and then
+function renderSlices(){
+  const el=$("slices"),n=innerWidth<760?4:6;
+  const lists=projects.map(p=>p.assets.map(a=>({src:a.cover,title:a.title,href:`#${p.id}/${a.id}`})));
+  const pool=[];for(let i=0;lists.some(l=>l[i]);i++)lists.forEach(l=>l[i]&&pool.push(l[i]));
+  if(!pool.length)return;
+  let next=0;const take=()=>pool[next++%pool.length];
+  const fill=(a,it)=>{a.href=it.href;a.setAttribute("aria-label",it.title);const box=a.querySelector(".im"),old=[...box.children];box.insertAdjacentHTML("beforeend",pic(it.src,900,""));const img=box.lastElementChild;img.style.opacity=0;img.loading="eager";img.addEventListener("load",()=>{img.style.opacity=1;setTimeout(()=>old.forEach(o=>o.remove()),1300)},{once:true})};
+  el.innerHTML=Array.from({length:Math.min(n,pool.length)},()=>`<a class="sl"><div class="im"></div></a>`).join("");
+  const sl=[...el.children];sl.forEach(a=>fill(a,take()));
+  if(pool.length>sl.length&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(document.hidden||$("home").hidden)return;fill(sl[Math.floor(Math.random()*sl.length)],take())},4200);
+}
+function renderStudios(){
+  $("studios").innerHTML=STUDIOS.map(([id,name])=>`<div>${logos[id]?`<img src="${esc(url(logos[id]))}" alt="${esc(name)}">`:esc(name)}</div>`).join("");
+}
+
+async function info(el,path){el.textContent="";if(!path)return;try{const r=await fetch(url(path));if(r.ok)el.textContent=await r.text()}catch(e){}}
+function view(id){for(const v of["home","project","asset"])$(v).hidden=v!==id}
+function pager(el,list,i,href){
+  const prev=list[i-1],next=list[i+1];
+  el.innerHTML=(prev?`<a href="${esc(href(prev))}"><span>←</span>${esc(prev.title)}</a>`:"<i></i>")+(next?`<a href="${esc(href(next))}">${esc(next.title)}<span>→</span></a>`:"");
+}
+
+function showProject(p){
+  view("project");scrollTo(0,0);
+  $("pTitle").textContent=p.title;info($("pInfo"),p.about);
+  $("pAssets").innerHTML=p.assets.map(a=>card(`#${p.id}/${a.id}`,a.title,count(a.shots.length,"image"),a.cover,a.shots)).join("");
+  pager($("pNext"),projects,projects.indexOf(p),x=>"#"+x.id);
+}
+
+function showAsset(p,a){
+  view("asset");scrollTo(0,0);
+  $("aBack").textContent="← "+p.title;$("aBack").href="#"+p.id;
+  $("aTitle").textContent=a.title;info($("aInfo"),a.about);
+  shots=a.shots.map(s=>{const f=s.split("/").pop(),c=nice(f);return{src:s,cap:/[a-z]/i.test(c)?c:""}});
+  $("aShots").innerHTML=shots.map((s,i)=>`<figure><button data-i="${i}" aria-label="Open image ${i+1} full screen">${pic(s.src,2400,s.cap||a.title)}</button>${s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:""}</figure>`).join("");
+  pager($("aNext"),p.assets,p.assets.indexOf(a),x=>`#${p.id}/${x.id}`);
+  $("lbCap").dataset.title=a.title;
 }
 
 function route(){
-  const id=decodeURIComponent(location.hash.slice(1));
-  const p=projects.find(x=>x.id===id);
-  if(p)showProject(p);
-  else if($("home").hidden){$("project").hidden=true;$("home").hidden=false;const t=$(id);if(t)t.scrollIntoView();else scrollTo(0,0)}
+  const [pid,aid]=decodeURIComponent(location.hash.slice(1)).split("/");
+  const p=projects.find(x=>x.id===pid),a=p&&aid&&p.assets.find(x=>x.id===aid);
+  if(a)return showAsset(p,a);
+  if(p)return showProject(p);
+  if($("home").hidden){view("home");const t=pid&&$(pid);if(t)t.scrollIntoView();else scrollTo(0,0)}
 }
 
-function open(i){idx=(i+shots.length)%shots.length;const s=shots[idx];$("lbImg").innerHTML=`<img src="${esc(url(s.src))}" alt="${esc(s.cap)}">`;$("lbCap").textContent=`${s.cap} · ${idx+1} / ${shots.length}`;if(!lb.open)lb.showModal()}
-$("pAssets").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)open(+b.dataset.i)});
+function open(i){idx=(i+shots.length)%shots.length;const s=shots[idx];$("lbImg").innerHTML=`<img src="${esc(url(s.src))}" alt="${esc(s.cap)}">`;$("lbCap").textContent=`${s.cap||$("lbCap").dataset.title} · ${idx+1} / ${shots.length}`;if(!lb.open)lb.showModal()}
+$("aShots").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)open(+b.dataset.i)});
 $("prev").onclick=()=>open(idx-1);$("next").onclick=()=>open(idx+1);$("close").onclick=()=>lb.close();
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")open(idx-1);if(e.key==="ArrowRight")open(idx+1)});
@@ -309,8 +351,9 @@ async function load(){
     projects=build(((await r.json()).tree||[]).filter(f=>f.type==="blob").map(f=>f.path));
     if(!projects.length){note.textContent="New projects are coming soon.";note.hidden=false}
   }catch(e){note.textContent="The projects couldn't load. Please refresh the page in a minute.";note.hidden=false}
-  renderGrid();route();
+  renderGrid();renderStudios();renderSlices();route();
 }
+renderStudios();
 load();
 }
 </script>
