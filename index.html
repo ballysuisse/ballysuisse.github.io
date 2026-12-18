@@ -62,7 +62,7 @@ nav a.l:hover{color:var(--ink)}
 .intro .btn{border-color:#f1efea}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 .tags span{border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:99px;font-size:14px;color:#d6d4ce}
-@media(max-width:760px){.slices{height:340px;gap:5px}.intro{position:static;padding:24px 16px 32px;background:#0f1012}}
+@media(max-width:760px){.slices{height:340px;gap:5px;margin-inline:-12vw}.intro{position:static;padding:24px 16px 32px;background:#0f1012}}
 </style>
 <header id="top">
   <div class="slices" id="slices" aria-label="Slices of selected renders"></div>
@@ -138,9 +138,12 @@ nav a.l:hover{color:var(--ink)}
 #games .row span{color:var(--mute)}
 #games .row em{font-style:normal;font-size:14px;color:var(--acc);font-weight:500}
 #games h3{font-size:22px;margin:48px 0 16px}
-.studios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
-.studios div{display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px;background:var(--card);border-radius:6px;text-align:center;font-weight:800;font-size:17px;line-height:1.2}
-.studios img{max-height:56px;max-width:100%;width:auto;object-fit:contain}
+.studios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px 28px;align-items:center}
+.studios div{display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;text-align:center;font-weight:800;font-size:17px;line-height:1.2;color:var(--mute)}
+.studios img{max-height:60px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.78;transition:filter .3s,opacity .3s}
+:root[data-theme=dark] .studios img{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .studios img{filter:brightness(0) invert(1)}}
+.studios div:hover img{filter:none;opacity:1}
 @media(max-width:760px){#games .row{grid-template-columns:1fr}}
 </style>
 <section class="band" id="games"><div class="wrap">
@@ -288,17 +291,28 @@ function renderGrid(){
   $("grid").innerHTML=projects.map(p=>card("#"+p.id,p.title,count(p.assets.length,"asset"),p.cover,[...p.assets.map(a=>a.cover),...p.assets.flatMap(a=>a.shots)])).join("");
 }
 
-// Hero: slanted slices of renders that drift and swap now and then
+// Hero: slanted slices of renders. Each slice shows one project at a time, so a project
+// never appears twice on screen; slices swap to the project's next asset, or to a project
+// that is not on screen when there are more projects than slices.
 function renderSlices(){
-  const el=$("slices"),n=innerWidth<760?4:6;
-  const lists=projects.map(p=>p.assets.map(a=>({src:a.cover,title:a.title,href:`#${p.id}/${a.id}`})));
-  const pool=[];for(let i=0;lists.some(l=>l[i]);i++)lists.forEach(l=>l[i]&&pool.push(l[i]));
-  if(!pool.length)return;
-  let next=0;const take=()=>pool[next++%pool.length];
-  const fill=(a,it)=>{a.href=it.href;a.setAttribute("aria-label",it.title);const box=a.querySelector(".im"),old=[...box.children];box.insertAdjacentHTML("beforeend",pic(it.src,900,""));const img=box.lastElementChild;img.style.opacity=0;img.loading="eager";img.addEventListener("load",()=>{img.style.opacity=1;setTimeout(()=>old.forEach(o=>o.remove()),1300)},{once:true})};
-  el.innerHTML=Array.from({length:Math.min(n,pool.length)},()=>`<a class="sl"><div class="im"></div></a>`).join("");
-  const sl=[...el.children];sl.forEach(a=>fill(a,take()));
-  if(pool.length>sl.length&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(document.hidden||$("home").hidden)return;fill(sl[Math.floor(Math.random()*sl.length)],take())},4200);
+  const el=$("slices"),n=Math.min(innerWidth<760?3:4,projects.length);
+  if(!n)return;
+  const ptr=projects.map(()=>0);
+  const nextOf=pi=>{const p=projects[pi],a=p.assets[ptr[pi]++%p.assets.length];return{src:a.cover,title:`${a.title}, ${p.title}`,href:`#${p.id}/${a.id}`}};
+  const fill=(a,it)=>{a.href=it.href;a.setAttribute("aria-label",it.title);const box=a.querySelector(".im"),old=[...box.children];box.insertAdjacentHTML("beforeend",pic(it.src,1200,""));const img=box.lastElementChild;img.style.opacity=0;img.loading="eager";img.addEventListener("load",()=>{img.style.opacity=1;setTimeout(()=>old.forEach(o=>o.remove()),1300)},{once:true})};
+  el.innerHTML=Array.from({length:n},()=>`<a class="sl"><div class="im"></div></a>`).join("");
+  const sl=[...el.children],on=sl.map((_,i)=>i);
+  sl.forEach((a,i)=>fill(a,nextOf(i)));
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let last=-1,rot=n;
+  setInterval(()=>{
+    if(document.hidden||$("home").hidden)return;
+    let i;do i=Math.floor(Math.random()*n);while(n>1&&i===last);last=i;
+    let pi=on[i];
+    for(let k=0;k<projects.length&&projects.length>n;k++){const c=(rot+k)%projects.length;if(!on.includes(c)){pi=c;rot=c+1;break}}
+    if(pi===on[i]&&projects[pi].assets.length<2)return;
+    on[i]=pi;fill(sl[i],nextOf(pi));
+  },3800);
 }
 function renderStudios(){
   $("studios").innerHTML=STUDIOS.map(([id,name])=>`<div>${logos[id]?`<img src="${esc(url(logos[id]))}" alt="${esc(name)}">`:esc(name)}</div>`).join("");
