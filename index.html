@@ -121,14 +121,16 @@ nav a.l:hover{color:var(--ink)}
 .stats b{display:block;font-size:44px;font-weight:800;color:var(--acc);line-height:1}
 .stats span{font-size:14px;opacity:.75}
 #about h3{font-size:22px;margin-bottom:8px}
-.skills{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:16px}
-@media(max-width:760px){#about .cols,.skills{grid-template-columns:1fr}}
+.skills{display:contents}
+.skills>div{margin-top:24px}
+@media(max-width:760px){#about .cols{grid-template-columns:1fr}}
 </style>
 <section class="band" id="about"><div class="wrap cols">
   <div>
     <h2 class="sec">About</h2>
     <p>I'm a 3D artist based in Chișinău, Moldova, specialising in hard-surface assets for games: weapons, vehicles, props and environment pieces. I cover the whole asset pipeline: low, mid and high-poly modelling, UV mapping and optimisation, photorealistic PBR and stylized texturing, and engine integration with lighting and optimisation.</p>
-    <p>I'm an engineer by education (Technical University of Moldova). I taught myself 3D while working as a system administrator and telecom engineer, building on the CAD modelling I learned at university. Later I taught Blender modelling and Substance 3D Painter texturing at university myself, and in 2023 I represented Moldova and Ringtail Studios at Tokyo Game Show.</p>
+    <p>I'm an engineer by education (Technical University of Moldova). I taught myself 3D, building on the CAD software I used at university, passed a studio test assignment and grew quickly as an artist, working alongside a team of strong specialists. Learning fast is one of my main strengths.</p>
+    <p>In time I started teaching others: I ran 3D modelling and texturing courses at Ion Creangă State Pedagogical University. In 2023 I represented Ringtail Studios and Moldova at Tokyo Game Show, and I take an active part in Moldova's game development community, attending industry conferences and giving talks and presentations.</p>
     <div class="stats">
       <div><b>5+</b><span>years in game production</span></div>
       <div><b>7</b><span>games worked on</span></div>
@@ -157,6 +159,8 @@ nav a.l:hover{color:var(--ink)}
         <li><b>Marmoset Toolbag</b><span>Baking, rendering</span></li>
         <li><b>Unreal Engine</b><span>Integration, lighting</span></li>
         <li><b>Unity</b><span>Integration, optimisation</span></li>
+        <li><b>Git / GitHub, Perforce, Plastic SCM</b><span>Version control</span></li>
+        <li><b>Advanced PC skills</b><span>Windows, networks, hardware</span></li>
       </ul>
     </div>
     <div>
@@ -171,6 +175,8 @@ nav a.l:hover{color:var(--ink)}
         <li><b>Prioritising to tight deadlines</b></li>
         <li><b>Calm, logical problem-solving</b></li>
         <li><b>Self-taught, quick to learn new tools</b></li>
+        <li><b>Public speaking and presentations</b></li>
+        <li><b>Active in Moldova's game dev community</b></li>
       </ul>
     </div>
   </div>
@@ -262,7 +268,8 @@ setNavH();new ResizeObserver(setNavH).observe(navEl);
 // The site reads the folder images/ of this repository:
 //   images/<Project>/<Asset>/<image>.jpg   - images of an asset: renders, wireframe, UVs...
 //                                            "02 Wireframe.jpg" shows the caption "Wireframe"
-//   images/<Project>/<Asset>/cover.jpg     - optional asset preview (else the first image)
+//   images/<Project>/<Asset>/x_scene.jpg   - the asset preview: a name ending in "scene"
+//   images/<Project>/<Asset>/cover.jpg     - optional asset preview (else the scene or first image)
 //   images/<Project>/<Asset>/about.txt     - optional asset description (pipeline notes)
 //   images/<Project>/<image>.jpg           - an asset with a single image, named after the file
 //   images/<Project>/cover.jpg, about.txt  - optional project cover and description
@@ -281,6 +288,11 @@ const byName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"
 // Previews come resized from the free wsrv.nl image service; the viewer opens the original.
 // If the service is unavailable the original file is used.
 const pic=(p,w,alt)=>{const o=url(p),s=`https://wsrv.nl/?url=${encodeURIComponent(new URL(o,location.href).href)}&w=${w}&we&q=88&output=jpg`;return `<img src="${esc(s)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(o)}'">`};
+// "fixture_Scene.png", "01 Scene.jpg": the preview image of an asset
+const isScene=p=>/(^|[\s._-])scene$/i.test(p.split("/").pop().replace(IMG,""));
+// Caption from the file name: "fixture_UV.png" in asset "Fixture" reads "UV layout"
+const CAPS={id:"Material ID",arm:"ARM maps",uv:"UV layout",wire:"Wireframe",wireframe:"Wireframe"};
+const caption=(f,asset)=>{let c=nice(f);const t=asset.toLowerCase();if(c.toLowerCase().startsWith(t+" "))c=c.slice(t.length+1).trim();if(/^scene$/i.test(c)||!/[a-z]/i.test(c))return "";return CAPS[c.toLowerCase()]||c};
 const count=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
 
 let projects=[],logos={},shots=[],idx=0;
@@ -309,7 +321,7 @@ function build(paths){
   }
   return Object.values(map).map(p=>{
     const assets=Object.values(p.assets).filter(a=>a.shots.length).sort((a,b)=>byName(a.key,b.key));
-    assets.forEach(a=>{a.shots.sort(byName);a.id=slug(a.title);a.cover=a.cover||a.shots[0]});
+    assets.forEach(a=>{a.shots.sort((x,y)=>isScene(y)-isScene(x)||byName(x,y));a.id=slug(a.title);a.cover=a.cover||a.shots[0]});
     return{...p,id:slug(p.title),assets,cover:p.cover||assets[0]?.cover};
   }).filter(p=>p.assets.length).sort((a,b)=>byName(a.key,b.key));
 }
@@ -320,7 +332,7 @@ function card(href,title,label,main,extra){
   return `<a class="card" href="${esc(href)}"><div class="mo${small.length?"":" one"}"><div class="c">${pic(main,1200,title)}</div>${small.length?`<div class="side" style="grid-template-rows:repeat(${small.length},minmax(0,1fr))">${small.map(s=>`<div class="c">${pic(s,420,title)}</div>`).join("")}</div>`:""}</div><div class="cap"><b>${esc(title)}</b><span>${esc(label)}</span></div></a>`;
 }
 function renderGrid(){
-  $("grid").innerHTML=projects.map(p=>card("#"+p.id,p.title,count(p.assets.length,"asset"),p.cover,[...p.assets.map(a=>a.cover),...p.assets.flatMap(a=>a.shots)])).join("");
+  $("grid").innerHTML=projects.map(p=>card("#"+p.id,p.title,count(p.assets.length,"asset"),p.cover,p.assets.map(a=>a.cover))).join("");
 }
 
 // Hero: slanted slices of renders. Each slice shows one project at a time, so a project
@@ -368,7 +380,7 @@ function showAsset(p,a){
   view("asset");scrollTo(0,0);
   $("aBack").textContent="← "+p.title;$("aBack").href="#"+p.id;
   $("aTitle").textContent=a.title;info($("aInfo"),a.about);
-  shots=a.shots.map(s=>{const f=s.split("/").pop(),c=nice(f);return{src:s,cap:/[a-z]/i.test(c)?c:""}});
+  shots=a.shots.map(s=>({src:s,cap:caption(s.split("/").pop(),a.title)}));
   $("aShots").innerHTML=shots.map((s,i)=>`<figure><button data-i="${i}" aria-label="Open image ${i+1} full screen">${pic(s.src,2400,s.cap||a.title)}</button>${s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:""}</figure>`).join("");
   pager($("aNext"),p.assets,p.assets.indexOf(a),x=>`#${p.id}/${x.id}`);
   $("lbCap").dataset.title=a.title;
