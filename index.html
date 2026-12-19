@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cristian Bulat portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a hard-surface 3D artist. A full-width banner of slanted, slowly drifting slices of the artist's renders opens the page; visitors browse projects as a large image with small previews, open each asset to see its renders and pipeline shots, and read credits, studios and contacts. Light concrete grey with hazard-orange accents, like an ArtStation-style personal site.">
+<meta name="claude:search" content="A personal portfolio website for a hard-surface 3D artist. A full-width banner of slanted, slowly drifting slices of the artist's renders opens the page; visitors browse projects as a large image with small previews, open each asset to see its renders and pipeline shots, and read hard and soft skills, credits and studio logos, with email and LinkedIn in the header. Light concrete grey with hazard-orange accents, like an ArtStation-style personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +52,6 @@ nav a.l:hover{color:var(--ink)}
   </div>
   <a class="l" href="#work">Work</a>
   <a class="l" href="#about">About</a>
-  <a class="l" href="#contact">Contact</a>
 </div></nav>
 
 <div id="home">
@@ -83,7 +82,7 @@ nav a.l:hover{color:var(--ink)}
   <div class="intro"><div>
     <h1>Hard-surface 3D artist</h1>
     <p>Weapons, vehicles, props and environments for games published by Kalypso Media, Paradox Interactive, THQ Nordic, Ubisoft and others.</p>
-    <div class="cta"><a class="btn p" href="#work">View work</a><a class="btn" href="#contact" style="color:#f1efea">Get in touch</a></div>
+    <div class="cta"><a class="btn p" href="#work">View work</a><a class="btn" href="#about" style="color:#f1efea">About</a></div>
     <div class="tags"><span>Blender</span><span>Maya</span><span>Substance 3D Painter</span><span>RizomUV</span><span>Unreal Engine</span><span>Unity</span></div>
   </div></div>
 </header>
@@ -121,7 +120,9 @@ nav a.l:hover{color:var(--ink)}
 .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:32px}
 .stats b{display:block;font-size:44px;font-weight:800;color:var(--acc);line-height:1}
 .stats span{font-size:14px;opacity:.75}
-@media(max-width:760px){#about .cols{grid-template-columns:1fr}}
+#about h3{font-size:22px;margin-bottom:8px}
+.skills{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:16px}
+@media(max-width:760px){#about .cols,.skills{grid-template-columns:1fr}}
 </style>
 <section class="band" id="about"><div class="wrap cols">
   <div>
@@ -134,7 +135,7 @@ nav a.l:hover{color:var(--ink)}
     </div>
   </div>
   <div>
-    <h3 style="font-size:22px;margin-bottom:8px">Experience</h3>
+    <h3>Experience</h3>
     <ul class="rows">
       <li><b>3D Artist, Frozen Lake Studios</b><span>2024 – now</span></li>
       <li><b>Lecturer, Ion Creangă State Pedagogical University</b><span>2022 – 2025</span></li>
@@ -143,6 +144,36 @@ nav a.l:hover{color:var(--ink)}
       <li><b>Telecom Engineer, Moldtelecom</b><span>2016 – 2017</span></li>
     </ul>
   </div>
+  <div class="skills">
+    <div>
+      <h3>Hard skills</h3>
+      <ul class="rows">
+        <li><b>Blender</b><span>Modelling, UVs</span></li>
+        <li><b>Autodesk Maya</b><span>Modelling, UVs</span></li>
+        <li><b>Substance 3D Painter</b><span>PBR texturing</span></li>
+        <li><b>Substance 3D Designer</b><span>Procedural materials</span></li>
+        <li><b>Adobe Photoshop</b><span>Textures, presentation</span></li>
+        <li><b>RizomUV</b><span>UV unwrapping, packing</span></li>
+        <li><b>Marmoset Toolbag</b><span>Baking, rendering</span></li>
+        <li><b>Unreal Engine</b><span>Integration, lighting</span></li>
+        <li><b>Unity</b><span>Integration, optimisation</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Soft skills</h3>
+      <ul class="rows">
+        <li><b>Jira &amp; Confluence experience</b></li>
+        <li><b>Clear technical documentation</b></li>
+        <li><b>Strong time management</b></li>
+        <li><b>Excellent people and communication skills</b></li>
+        <li><b>Teaching and mentoring</b></li>
+        <li><b>Multitasking across several projects</b></li>
+        <li><b>Prioritising to tight deadlines</b></li>
+        <li><b>Calm, logical problem-solving</b></li>
+        <li><b>Self-taught, quick to learn new tools</b></li>
+      </ul>
+    </div>
+  </div>
 </div></section>
 
 <style>
@@ -150,8 +181,7 @@ nav a.l:hover{color:var(--ink)}
 #games .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,.8fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
 #games .row b{font-size:18px;font-weight:800}
 #games .row span{color:var(--mute)}
-#games .row em{font-style:normal;font-size:14px;color:var(--acc);font-weight:500}
-#games h3{font-size:22px;margin:48px 0 16px}
+#games h3{font-size:clamp(28px,3.4vw,40px);margin:64px 0 20px}
 .studios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px 28px;align-items:center}
 .studios div{display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;text-align:center;font-weight:800;font-size:17px;line-height:1.2;color:var(--mute)}
 .studios img{max-height:64px;max-width:100%;width:auto;object-fit:contain;transition:filter .3s,opacity .3s}
@@ -163,7 +193,7 @@ nav a.l:hover{color:var(--ink)}
 <section class="band" id="games"><div class="wrap">
   <h2 class="sec">Games</h2>
   <div class="list">
-    <div class="row"><b>Tropico 7</b><span>Gaming Minds Studios · Kalypso Media</span><span>Frozen Lake Studios <em>· Jan 2027</em></span></div>
+    <div class="row"><b>Tropico 7</b><span>Gaming Minds Studios · Kalypso Media</span><span>Frozen Lake Studios</span></div>
     <div class="row"><b>Crusader Kings III</b><span>Paradox Development Studio · Paradox Interactive</span><span>Magic Media</span></div>
     <div class="row"><b>Destroy All Humans! 2 – Reprobed</b><span>Black Forest Games · THQ Nordic</span><span>Magic Media</span></div>
     <div class="row"><b>Railway Empire 2</b><span>Gaming Minds Studios · Kalypso Media</span><span>Magic Media</span></div>
@@ -175,23 +205,6 @@ nav a.l:hover{color:var(--ink)}
   <div class="studios" id="studios"></div>
 </div></section>
 
-<style>
-#contact{border-top:1px solid var(--line)}
-#contact .box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-#contact h2{font-size:clamp(32px,5vw,56px)}
-#contact p{color:var(--mute);margin:12px 0 0}
-@media(max-width:760px){#contact .box{grid-template-columns:1fr}}
-</style>
-<section class="band" id="contact"><div class="wrap box">
-  <div>
-    <h2>Open to new projects</h2>
-    <p>Remote, hybrid or relocation. Write to bulatcristi@gmail.com or message me on LinkedIn.</p>
-  </div>
-  <div class="cta">
-    <a class="btn p" href="mailto:bulatcristi@gmail.com">Email</a>
-    <a class="btn" href="https://www.linkedin.com/in/cristian-bulat-1ba66b189">LinkedIn</a>
-  </div>
-</div></section>
 </div>
 
 <style>
