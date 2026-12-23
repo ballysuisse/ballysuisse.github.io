@@ -93,7 +93,7 @@ nav a.l:hover{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 .card{display:block;text-decoration:none}
-.mo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px;aspect-ratio:16/10}
+.mo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px;aspect-ratio:2/1}
 .mo.one{grid-template-columns:1fr}
 .mo .side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px}
 .mo .c{position:relative;overflow:hidden;border-radius:6px;background:#2a2f35}
@@ -222,7 +222,8 @@ nav a.l:hover{color:var(--ink)}
 .shots{display:grid;gap:20px}
 .shots figure{margin:0}
 .shots button{display:block;width:100%;padding:0;border:0;background:#000;border-radius:4px;overflow:hidden;cursor:zoom-in}
-.shots img{width:100%;height:auto}
+.shots img,.shots video{width:100%;height:auto;display:block}
+.shots video{background:#000;border-radius:4px}
 .shots figcaption{color:var(--mute);font-size:15px;margin-top:8px}
 .next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .next a{text-decoration:none;font-weight:800;font-size:20px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
@@ -270,6 +271,7 @@ setNavH();new ResizeObserver(setNavH).observe(navEl);
 //   images/<Project>/<Asset>/<image>.jpg   - images of an asset: renders, wireframe, UVs...
 //                                            "02 Wireframe.jpg" shows the caption "Wireframe"
 //   images/<Project>/<Asset>/x_scene.jpg   - the asset preview: a name ending in "scene"
+//   x_scene_01.png, x_ARM_02.png, x.mp4    - a number at the end sets the order; videos play on the asset page
 //   images/<Project>/<Asset>/cover.jpg     - optional asset preview (else the scene or first image)
 //   images/<Project>/<Asset>/about.txt     - optional asset description (pipeline notes)
 //   images/<Project>/<image>.jpg           - an asset with a single image, named after the file
@@ -277,23 +279,27 @@ setNavH();new ResizeObserver(setNavH).observe(navEl);
 //   <studio-id>.png or logos/<studio-id>.png - studio logo, e.g. kalypso-media.png
 // Leading numbers ("01 Tropico 7", "2 Building") set the order and are not shown.
 const REPO="ballysuisse/ballysuisse.github.io";
-const IMG=/\.(jpe?g|png|webp|gif)$/i;
+const IMG=/\.(jpe?g|png|webp|gif)$/i,VID=/\.(mp4|webm)$/i;
 const STUDIOS=[["kalypso-media","Kalypso Media"],["gaming-minds-studios","Gaming Minds Studios"],["paradox-interactive","Paradox Interactive"],["thq-nordic","THQ Nordic"],["black-forest-games","Black Forest Games"],["ubisoft","Ubisoft"],["virtuos","Virtuos"],["playstack","Playstack"],["stubby-games","Stubby Games"]];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const url=p=>p.split("/").map(encodeURIComponent).join("/");
-const nice=f=>f.replace(IMG,"").replace(/^\d+[\s._-]*/,"").replace(/[_]+/g," ").trim();
+const nice=f=>f.replace(IMG,"").replace(VID,"").replace(/^\d+[\s._-]*/,"").replace(/[_]+/g," ").trim();
 const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"");
 const byName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"});
 // Previews come resized from the free wsrv.nl image service; the viewer opens the original.
 // If the service is unavailable the original file is used.
 const pic=(p,w,alt)=>{const o=url(p),s=`https://wsrv.nl/?url=${encodeURIComponent(new URL(o,location.href).href)}&w=${w}&we&q=88&output=jpg`;return `<img src="${esc(s)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(o)}'">`};
 // "fixture_Scene.png", "01 Scene.jpg": the preview image of an asset
-const isScene=p=>/(^|[\s._-])scene$/i.test(p.split("/").pop().replace(IMG,""));
+const base=p=>p.split("/").pop().replace(IMG,"").replace(VID,"");
+const isScene=p=>/(^|[\s._-])scene([\s._-]*\d+)?$/i.test(base(p));
+// Order inside an asset: "01 Scene.jpg" or "hound_scene_02.png" - the number sets the order
+const ord=p=>{const b=base(p),m=b.match(/^(\d+)/)||b.match(/[\s._-](\d+)$/);return m?+m[1]:null};
+const byShot=(x,y)=>{const a=ord(x),b=ord(y);if(a!==null&&b!==null&&a!==b)return a-b;if((a===null)!==(b===null))return a===null?1:-1;return isScene(y)-isScene(x)||byName(x,y)};
 // Caption from the file name: "fixture_UV.png" in asset "Fixture" reads "UV layout"
 const CAPS={id:"Material ID",arm:"ARM maps",uv:"UV layout",wire:"Wireframe",wireframe:"Wireframe"};
-const caption=(f,asset)=>{let c=nice(f);const t=asset.toLowerCase();if(c.toLowerCase().startsWith(t+" "))c=c.slice(t.length+1).trim();if(/^scene$/i.test(c)||!/[a-z]/i.test(c))return "";return CAPS[c.toLowerCase()]||c};
+const caption=(f,asset)=>{let c=nice(f).replace(/[\s._-]*\d+$/,"");const t=asset.toLowerCase();if(c.toLowerCase().startsWith(t+" "))c=c.slice(t.length+1).trim();if(/^scene$/i.test(c)||!/[a-z]/i.test(c))return "";return CAPS[c.toLowerCase()]||c};
 const count=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
 
 let projects=[],logos={},shots=[],idx=0;
@@ -317,12 +323,12 @@ function build(paths){
       const a=p.assets[ak]||(p.assets[ak]={key:ak,title:nice(ak),cover:null,about:null,shots:[]});
       if(/^cover\./i.test(f)&&IMG.test(f))a.cover=path;
       else if(/^about\.txt$/i.test(f))a.about=path;
-      else if(IMG.test(f))a.shots.push(path);
+      else if(IMG.test(f)||VID.test(f))a.shots.push(path);
     }
   }
   return Object.values(map).map(p=>{
-    const assets=Object.values(p.assets).filter(a=>a.shots.length).sort((a,b)=>byName(a.key,b.key));
-    assets.forEach(a=>{a.shots.sort((x,y)=>isScene(y)-isScene(x)||byName(x,y));a.id=slug(a.title);a.cover=a.cover||a.shots[0]});
+    const assets=Object.values(p.assets).filter(a=>a.shots.some(x=>IMG.test(x))).sort((a,b)=>byName(a.key,b.key));
+    assets.forEach(a=>{a.shots.sort(byShot);a.id=slug(a.title);a.cover=a.cover||a.shots.find(x=>IMG.test(x))});
     return{...p,id:slug(p.title),assets,cover:p.cover||assets[0]?.cover};
   }).filter(p=>p.assets.length).sort((a,b)=>byName(a.key,b.key));
 }
@@ -333,7 +339,9 @@ function card(href,title,label,main,extra){
   return `<a class="card" href="${esc(href)}"><div class="mo${small.length?"":" one"}"><div class="c">${pic(main,1200,title)}</div>${small.length?`<div class="side" style="grid-template-rows:repeat(${small.length},minmax(0,1fr))">${small.map(s=>`<div class="c">${pic(s,420,title)}</div>`).join("")}</div>`:""}</div><div class="cap"><b>${esc(title)}</b><span>${esc(label)}</span></div></a>`;
 }
 function renderGrid(){
-  $("grid").innerHTML=projects.map(p=>card("#"+p.id,p.title,count(p.assets.length,"asset"),p.cover,p.assets.map(a=>a.cover))).join("");
+  // Small previews: the other assets' previews, then more "scene" renders (never ID/ARM/UV maps).
+  // A project with a single asset opens that asset directly.
+  $("grid").innerHTML=projects.map(p=>{const one=p.assets.length===1,more=p.assets.flatMap(a=>a.shots.filter(x=>IMG.test(x)&&isScene(x)));return card(one?`#${p.id}/${p.assets[0].id}`:"#"+p.id,p.title,one?count(p.assets[0].shots.length,"image"):count(p.assets.length,"asset"),p.cover,[...p.assets.map(a=>a.cover),...more])}).join("");
 }
 
 // Hero: slanted slices of renders. Each slice shows one project at a time, so a project
@@ -373,16 +381,17 @@ function pager(el,list,i,href){
 function showProject(p){
   view("project");scrollTo(0,0);
   $("pTitle").textContent=p.title;info($("pInfo"),p.about);
-  $("pAssets").innerHTML=p.assets.map(a=>card(`#${p.id}/${a.id}`,a.title,count(a.shots.length,"image"),a.cover,a.shots)).join("");
+  $("pAssets").innerHTML=p.assets.map(a=>card(`#${p.id}/${a.id}`,a.title,count(a.shots.length,"image"),a.cover,a.shots.filter(x=>IMG.test(x)))).join("");
   pager($("pNext"),projects,projects.indexOf(p),x=>"#"+x.id);
 }
 
 function showAsset(p,a){
   view("asset");scrollTo(0,0);
-  $("aBack").textContent="← "+p.title;$("aBack").href="#"+p.id;
+  $("aBack").textContent="← "+(p.assets.length>1?p.title:"All projects");$("aBack").href=p.assets.length>1?"#"+p.id:"#work";
   $("aTitle").textContent=a.title;info($("aInfo"),a.about);
-  shots=a.shots.map(s=>({src:s,cap:caption(s.split("/").pop(),a.title)}));
-  $("aShots").innerHTML=shots.map((s,i)=>`<figure><button data-i="${i}" aria-label="Open image ${i+1} full screen">${pic(s.src,2400,s.cap||a.title)}</button>${s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:""}</figure>`).join("");
+  const all=a.shots.map(s=>({src:s,cap:caption(s.split("/").pop(),a.title),vid:VID.test(s)}));
+  shots=all.filter(s=>!s.vid);
+  $("aShots").innerHTML=all.map(s=>`<figure>${s.vid?`<video src="${esc(url(s.src))}" controls autoplay muted loop playsinline preload="metadata"></video>`:`<button data-i="${shots.indexOf(s)}" aria-label="Open image ${shots.indexOf(s)+1} full screen">${pic(s.src,2400,s.cap||a.title)}</button>`}${s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:""}</figure>`).join("");
   pager($("aNext"),p.assets,p.assets.indexOf(a),x=>`#${p.id}/${x.id}`);
   $("lbCap").dataset.title=a.title;
 }
