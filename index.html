@@ -298,8 +298,10 @@ const nice=f=>f.replace(IMG,"").replace(VID,"").replace(/^\d+[\s._-]*/,"").repla
 const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"");
 const byName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"});
 // Previews come resized from the free wsrv.nl image service; the viewer opens the original.
+// PX(css width) asks for enough pixels for this screen (pixel density included), up to the full 4096.
+const PX=css=>Math.min(4096,Math.ceil(css*(devicePixelRatio||1)/256)*256);
 // If the service is unavailable the original file is used.
-const pic=(p,w,alt)=>{const o=url(p),s=`https://wsrv.nl/?url=${encodeURIComponent(new URL(o,location.href).href)}&w=${w}&we&q=88&output=jpg`;return `<img src="${esc(s)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(o)}'">`};
+const pic=(p,w,alt)=>{const o=url(p),s=`https://wsrv.nl/?url=${encodeURIComponent(new URL(o,location.href).href)}&w=${w}&we&q=90&output=jpg`;return `<img src="${esc(s)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(o)}'">`};
 // "fixture_Scene.png", "01 Scene.jpg": the preview image of an asset
 const base=p=>p.split("/").pop().replace(IMG,"").replace(VID,"");
 const isScene=p=>/(^|[\s._-])scene([\s._-]*\d+)?$/i.test(base(p));
@@ -345,7 +347,7 @@ function build(paths){
 // A card: one large image and up to three small ones beside it
 function card(href,title,label,main,extra){
   const small=[...new Set(extra)].filter(s=>s&&s!==main).slice(0,3);
-  return `<a class="card" href="${esc(href)}"><div class="cap"><b>${esc(title)}</b><span>${esc(label)}</span></div><div class="mo${small.length?"":" one"}"><div class="c">${pic(main,1200,title)}</div>${small.length?`<div class="side" style="grid-template-rows:repeat(${small.length},minmax(0,1fr))">${small.map(s=>`<div class="c">${pic(s,420,title)}</div>`).join("")}</div>`:""}</div></a>`;
+  return `<a class="card" href="${esc(href)}"><div class="cap"><b>${esc(title)}</b><span>${esc(label)}</span></div><div class="mo${small.length?"":" one"}"><div class="c">${pic(main,PX(innerWidth*.42),title)}</div>${small.length?`<div class="side" style="grid-template-rows:repeat(${small.length},minmax(0,1fr))">${small.map(s=>`<div class="c">${pic(s,PX(innerWidth*.16),title)}</div>`).join("")}</div>`:""}</div></a>`;
 }
 function renderGrid(){
   // Small previews: the other assets' previews, then more "scene" renders (never ID/ARM/UV maps).
@@ -361,7 +363,7 @@ function renderSlices(){
   if(!n)return;
   const ptr=projects.map(()=>0);
   const nextOf=pi=>{const p=projects[pi],a=p.assets[ptr[pi]++%p.assets.length];return{src:a.cover,title:`${a.title}, ${p.title}`,href:`#${p.id}/${a.id}`}};
-  const fill=(a,it)=>{a.href=it.href;a.setAttribute("aria-label",it.title);const box=a.querySelector(".im"),old=[...box.children];box.insertAdjacentHTML("beforeend",pic(it.src,1200,""));const img=box.lastElementChild;img.style.opacity=0;img.loading="eager";img.addEventListener("load",()=>{img.style.opacity=1;setTimeout(()=>old.forEach(o=>o.remove()),1300)},{once:true})};
+  const fill=(a,it)=>{a.href=it.href;a.setAttribute("aria-label",it.title);const box=a.querySelector(".im"),old=[...box.children];box.insertAdjacentHTML("beforeend",pic(it.src,PX(innerHeight*2.6),""));const img=box.lastElementChild;img.style.opacity=0;img.loading="eager";img.addEventListener("load",()=>{img.style.opacity=1;setTimeout(()=>old.forEach(o=>o.remove()),1300)},{once:true})};
   el.innerHTML=Array.from({length:n},()=>`<a class="sl"><div class="im"></div></a>`).join("");
   const sl=[...el.children],on=sl.map((_,i)=>i);
   sl.forEach((a,i)=>fill(a,nextOf(i)));
@@ -400,7 +402,7 @@ function showAsset(p,a){
   $("aTitle").textContent=a.title;info($("aInfo"),a.about);
   const all=a.shots.map(s=>({src:s,cap:caption(s.split("/").pop(),a.title),vid:VID.test(s)}));
   shots=all.filter(s=>!s.vid);
-  $("aShots").innerHTML=all.map(s=>`<figure>${s.vid?`<video src="${esc(url(s.src))}" controls autoplay muted loop playsinline preload="metadata"></video>`:`<button data-i="${shots.indexOf(s)}" aria-label="Open image ${shots.indexOf(s)+1} full screen">${pic(s.src,2400,s.cap||a.title)}</button>`}${s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:""}</figure>`).join("");
+  $("aShots").innerHTML=all.map(s=>`<figure>${s.vid?`<video src="${esc(url(s.src))}" controls autoplay muted loop playsinline preload="metadata"></video>`:`<button data-i="${shots.indexOf(s)}" aria-label="Open image ${shots.indexOf(s)+1} full screen">${pic(s.src,PX(innerWidth),s.cap||a.title)}</button>`}${s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:""}</figure>`).join("");
   pager($("aNext"),p.assets,p.assets.indexOf(a),x=>`#${p.id}/${x.id}`);
   $("lbCap").dataset.title=a.title;
 }
