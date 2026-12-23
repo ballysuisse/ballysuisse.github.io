@@ -319,7 +319,8 @@ const lb=$("lb");
 function build(paths){
   const map={};
   for(const path of paths){
-    const parts=path.split("/");
+    // A folder dropped into itself on upload ("02 Railway Empire 2/02 Railway Empire 2/...") counts once
+    const parts=path.split("/").filter((x,i,a)=>i===0||x!==a[i-1]);
     const lf=parts[0]==="logos"&&parts.length===2?parts[1]:parts.length===1?parts[0]:"",lk=lf.replace(/\.[^.]+$/,"").toLowerCase();
     if(/\.(svg|png|webp)$/i.test(lf)&&STUDIOS.some(x=>x[0]===lk)){logos[lk]=path;continue}
     if(parts[0]!=="images"||parts.length<3||parts.length>4)continue;
