@@ -351,9 +351,9 @@ function card(href,title,label,main,extra){
   return `<a class="card" href="${esc(href)}"><div class="cap"><b>${esc(title)}</b><span>${esc(label)}</span></div><div class="mo${small.length?"":" one"}"><div class="c">${pic(main,PX(innerWidth*.42),title)}</div>${small.length?`<div class="side" style="grid-template-rows:repeat(${small.length},minmax(0,1fr))">${small.map(s=>`<div class="c">${pic(s,PX(innerWidth*.16),title)}</div>`).join("")}</div>`:""}</div></a>`;
 }
 function renderGrid(){
-  // Small previews: the other assets' previews, then more "scene" renders (never ID/ARM/UV maps).
-  // A project with a single asset opens that asset directly.
-  $("grid").innerHTML=projects.map(p=>{const one=p.assets.length===1,more=p.assets.flatMap(a=>a.shots.filter(x=>IMG.test(x)&&isScene(x)));return card(one?`#${p.id}/${p.assets[0].id}`:"#"+p.id,p.title,one?count(p.assets[0].shots.length,"image"):count(p.assets.length,"asset"),p.cover,[...p.assets.map(a=>a.cover),...more])}).join("");
+  // Small previews: one per other asset (never ID/ARM/UV maps). Only a project with a single asset
+  // fills them with more of its "scene" renders; such a project opens that asset directly.
+  $("grid").innerHTML=projects.map(p=>{const one=p.assets.length===1,more=one?p.assets[0].shots.filter(x=>IMG.test(x)&&isScene(x)):[];return card(one?`#${p.id}/${p.assets[0].id}`:"#"+p.id,p.title,one?count(p.assets[0].shots.length,"image"):count(p.assets.length,"asset"),p.cover,[...p.assets.map(a=>a.cover),...more])}).join("");
 }
 
 // Hero: slanted slices of renders. Each slice shows one project at a time, so a project
