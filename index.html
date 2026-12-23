@@ -256,6 +256,10 @@ dialog:fullscreen .lb .img img{max-width:100vw;max-height:calc(100vh - 64px)}
 dialog::backdrop{background:rgba(0,0,0,.88)}
 .lb .img{display:block;background:#000}
 .lb .img img{display:block;margin:auto;max-width:98vw;max-height:calc(98vh - 64px);width:auto;height:auto}
+.lb .zw{width:fit-content;margin:auto;overflow:hidden;line-height:0}
+.lb .zw img{transform-origin:0 0;cursor:zoom-in;touch-action:none;user-select:none;-webkit-user-drag:none}
+.lb .hint{color:#9a9a9a;font-size:13px}
+@media(max-width:700px){.lb .hint{display:none}}
 .lb .bar{display:flex;align-items:center;gap:10px;padding:10px 14px}
 .lb .bar b{margin-right:auto;font-weight:500}
 .lb button{min-width:44px;min-height:44px;background:#222;border:0;border-radius:4px}
@@ -263,7 +267,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 <footer><div class="wrap">© 2026 Cristian Bulat</div></footer>
 <dialog id="lb" aria-label="Image viewer"><div class="lb">
   <div class="img" id="lbImg"></div>
-  <div class="bar"><b id="lbCap"></b><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><button id="close" aria-label="Close">✕</button></div>
+  <div class="bar"><b id="lbCap"></b><span class="hint">Click or scroll to zoom, drag to move</span><button id="zoom" aria-label="Zoom">2×</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><button id="close" aria-label="Close">✕</button></div>
 </div></dialog>
 
 <script>
@@ -409,7 +413,21 @@ function route(){
   if($("home").hidden){view("home");const t=pid&&$(pid);if(t)t.scrollIntoView();else scrollTo(0,0)}
 }
 
-function open(i){idx=(i+shots.length)%shots.length;const s=shots[idx];$("lbImg").innerHTML=`<img src="${esc(url(s.src))}" alt="${esc(s.cap)}">`;$("lbCap").textContent=`${s.cap||$("lbCap").dataset.title} · ${idx+1} / ${shots.length}`;if(!lb.open){lb.showModal();try{lb.requestFullscreen?.().catch(()=>{})}catch(e){}}}
+// Zoom in the viewer: click toggles 2x at the clicked point, the wheel zooms 1x-4x, drag moves
+let z=1,tx=0,ty=0,drag=null,moved=false;
+const zimg=()=>$("lbImg").querySelector("img");
+function applyZ(){const im=zimg();if(!im)return;const W=im.offsetWidth,H=im.offsetHeight;tx=Math.min(0,Math.max(W-W*z,tx));ty=Math.min(0,Math.max(H-H*z,ty));im.style.transform=z>1?`translate(${tx}px,${ty}px) scale(${z})`:"";im.style.cursor=z>1?(drag&&moved?"grabbing":"grab"):"zoom-in";$("zoom").textContent=z>1?"1×":"2×"}
+function zoomAt(nz,cx,cy){const im=zimg();if(!im)return;const r=im.parentElement.getBoundingClientRect(),sx=cx-r.left,sy=cy-r.top,px=(sx-tx)/z,py=(sy-ty)/z;z=Math.min(4,Math.max(1,nz));tx=sx-px*z;ty=sy-py*z;applyZ()}
+function resetZ(){z=1;tx=ty=0;applyZ()}
+const lbBox=$("lbImg");
+lbBox.addEventListener("pointerdown",e=>{if(!zimg()||e.button>0)return;e.preventDefault();drag={x:e.clientX,y:e.clientY,tx,ty};moved=false;lbBox.setPointerCapture(e.pointerId)});
+lbBox.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(z>1&&moved){tx=drag.tx+dx;ty=drag.ty+dy;applyZ()}});
+lbBox.addEventListener("pointerup",e=>{if(drag&&!moved){if(z>1)resetZ();else zoomAt(2,e.clientX,e.clientY)}drag=null;applyZ()});
+lbBox.addEventListener("pointercancel",()=>{drag=null});
+lbBox.addEventListener("wheel",e=>{if(!zimg())return;e.preventDefault();zoomAt(z*(e.deltaY<0?1.25:.8),e.clientX,e.clientY)},{passive:false});
+$("zoom").onclick=()=>{const im=zimg();if(!im)return;if(z>1)resetZ();else{const r=im.getBoundingClientRect();zoomAt(2,r.left+r.width/2,r.top+r.height/2)}};
+addEventListener("resize",applyZ);
+function open(i){idx=(i+shots.length)%shots.length;const s=shots[idx];z=1;tx=ty=0;$("lbImg").innerHTML=`<div class="zw"><img src="${esc(url(s.src))}" alt="${esc(s.cap)}" draggable="false"></div>`;$("zoom").textContent="2×";$("lbCap").textContent=`${s.cap||$("lbCap").dataset.title} · ${idx+1} / ${shots.length}`;if(!lb.open){lb.showModal();try{lb.requestFullscreen?.().catch(()=>{})}catch(e){}}}
 // Leaving full screen (Esc) closes the viewer; closing the viewer leaves full screen
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&lb.open)lb.close()});
 lb.addEventListener("close",()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})});
