@@ -58,7 +58,9 @@ nav a.l:hover{color:var(--ink)}
 <style>
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:500;text-decoration:none;border:2px solid var(--ink)}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn.p:hover,.btn.p:focus-visible{transform:translateY(-2px) scale(1.06);filter:brightness(1.15);box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 45%,transparent)}
+.btn.p:active{transform:scale(.98)}
 #top{position:relative;background:#0f1012;color:#f1efea;overflow:hidden}
 .slices{display:flex;gap:8px;height:max(420px,calc(100svh - var(--navh,96px)));margin-inline:-7vw;background:#0f1012}
 .sl{position:relative;flex:1 1 0;overflow:hidden;transform:skewX(-9deg);background:linear-gradient(160deg,#25282d,#16181b);transition:flex-grow .6s ease;outline-offset:-4px}
@@ -72,9 +74,9 @@ nav a.l:hover{color:var(--ink)}
 .intro a{pointer-events:auto}
 .intro h1{font-size:clamp(40px,6vw,80px);letter-spacing:-.02em}
 .intro p{font-size:18px;color:#c9c7c1;max-width:36em;margin:14px 0 24px}
-.intro .btn{border-color:#f1efea}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.tags span{border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:99px;font-size:14px;color:#d6d4ce}
+.tags a{border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:99px;font-size:14px;color:#d6d4ce;text-decoration:none;transition:transform .2s ease,color .2s ease,border-color .2s ease,background .2s ease}
+.tags a:hover,.tags a:focus-visible{transform:scale(1.08);color:#fff;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,transparent)}
 @media(max-width:760px){.slices{height:340px;gap:5px;margin-inline:-12vw}.intro{position:static;padding:24px 16px 32px;background:#0f1012}}
 </style>
 <header id="top">
@@ -82,8 +84,8 @@ nav a.l:hover{color:var(--ink)}
   <div class="intro"><div>
     <h1>Hard-surface 3D artist</h1>
     <p>Weapons, vehicles, props and environments for games published by Kalypso Media, Paradox Interactive, THQ Nordic, Ubisoft and others.</p>
-    <div class="cta"><a class="btn p" href="#work">View work</a><a class="btn" href="#about" style="color:#f1efea">About</a></div>
-    <div class="tags"><span>Blender</span><span>Maya</span><span>Substance 3D Painter</span><span>RizomUV</span><span>Unreal Engine</span><span>Unity</span></div>
+    <div class="cta"><a class="btn p" href="#work">View work</a><a class="btn p" href="#about">About</a></div>
+    <div class="tags"><a href="#hard">Blender</a><a href="#hard">Maya</a><a href="#hard">Substance 3D Painter</a><a href="#hard">RizomUV</a><a href="#hard">Unreal Engine</a><a href="#hard">Unity</a></div>
   </div></div>
 </header>
 
@@ -148,7 +150,7 @@ nav a.l:hover{color:var(--ink)}
     </ul>
   </div>
   <div class="skills">
-    <div>
+    <div id="hard">
       <h3>Hard skills</h3>
       <ul class="rows">
         <li><b>Blender</b><span>Modelling, UVs</span></li>
