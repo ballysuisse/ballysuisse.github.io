@@ -251,6 +251,24 @@ nav a.l:hover{color:var(--ink)}
 </div></section>
 
 <style>
+.sn{position:fixed;top:calc(50% + var(--navh,96px)/2);z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;width:auto;transform:translateY(-50%);text-decoration:none;color:var(--mute);text-align:center}
+.sn.l{left:max(6px,.8vw)}.sn.r{right:max(6px,.8vw)}
+.sn i{font-style:normal;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:24px;color:var(--ink);background:color-mix(in srgb,var(--bg) 72%,transparent);border:2px solid var(--line);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.sn span{display:none;font-size:14px;font-weight:500;line-height:1.25}
+.sn span small{display:block;font-size:12px;font-weight:400;opacity:.75}
+.roomy .sn{width:130px}.roomy .sn span{display:block}
+.sn:hover,.sn:focus-visible{color:var(--ink)}
+.sn:hover i,.sn:focus-visible i{transform:scale(1.1);background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:700px){.sn i{width:42px;height:42px;font-size:19px}}
+.more{position:fixed;left:50%;bottom:20px;z-index:4;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(15,16,18,.75);backdrop-filter:blur(6px);color:#f1efea;font-size:15px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .35s ease}
+.more i{font-style:normal;display:inline-block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.more.off{opacity:0;pointer-events:none}
+</style>
+<div id="sideNav" hidden><a class="sn l" id="snPrev" aria-label="Previous asset"><i>←</i><span></span></a><a class="sn r" id="snNext" aria-label="Next asset"><i>→</i><span></span></a></div>
+<button class="more off" id="more" hidden>Scroll for more <i>↓</i></button>
+
+<style>
 footer{padding:24px max(3vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 dialog{border:0;padding:0;background:#0d0e10;color:#eee;max-width:98vw;max-height:98vh;border-radius:6px;overflow:hidden}
 dialog:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;border-radius:0;background:#000;display:flex;flex-direction:column;justify-content:center}
@@ -386,7 +404,14 @@ function renderStudios(){
 }
 
 async function info(el,path){el.textContent="";if(!path)return;try{const r=await fetch(url(path));if(r.ok)el.textContent=await r.text()}catch(e){}}
-function view(id){for(const v of["home","project","asset"])$(v).hidden=v!==id}
+function view(id){for(const v of["home","project","asset"])$(v).hidden=v!==id;$("sideNav").hidden=id!=="asset";$("more").hidden=id==="home";$("more").classList.add("off")}
+// "Scroll for more": shown at the top of a project or asset page that continues below the screen
+function hint(){const m=$("more");if(!m.hidden)m.classList.toggle("off",scrollY>60||document.documentElement.scrollHeight-innerHeight<200)}
+// Asset names beside the side arrows only where the margins beside the images are wide enough
+function fitSide(){const w=Math.max(0,...[...$("aShots").querySelectorAll("img,video")].map(e=>e.getBoundingClientRect().width));$("sideNav").classList.toggle("roomy",w>0&&(innerWidth-w)/2>=134+Math.max(6,innerWidth*.008))}
+addEventListener("scroll",hint,{passive:true});addEventListener("resize",()=>{hint();fitSide()});
+$("aShots").addEventListener("load",()=>{hint();fitSide()},true);$("aShots").addEventListener("loadedmetadata",()=>{hint();fitSide()},true);
+$("more").onclick=()=>scrollBy({top:innerHeight*.8,behavior:"smooth"});
 function pager(el,list,i,href){
   const prev=list[i-1],next=list[i+1];
   el.innerHTML=(prev?`<a href="${esc(href(prev))}"><span>←</span>${esc(prev.title)}</a>`:"<i></i>")+(next?`<a href="${esc(href(next))}">${esc(next.title)}<span>→</span></a>`:"");
@@ -397,6 +422,7 @@ function showProject(p){
   $("pTitle").textContent=p.title;info($("pInfo"),p.about);
   $("pAssets").innerHTML=p.assets.map(a=>card(`#${p.id}/${a.id}`,a.title,count(a.shots.length,"image"),a.cover,a.shots.filter(x=>IMG.test(x)))).join("");
   pager($("pNext"),projects,projects.indexOf(p),x=>"#"+x.id);
+  setTimeout(hint,300);
 }
 
 function showAsset(p,a){
@@ -408,6 +434,11 @@ function showAsset(p,a){
   $("aShots").innerHTML=all.map(s=>`<figure>${s.vid?`<video src="${esc(url(s.src))}" controls autoplay muted loop playsinline preload="metadata"></video>`:`<button data-i="${shots.indexOf(s)}" aria-label="Open image ${shots.indexOf(s)+1} full screen">${pic(s.src,PX(innerWidth),s.cap||a.title)}</button>`}${s.cap?`<figcaption>${esc(s.cap)}</figcaption>`:""}</figure>`).join("");
   pager($("aNext"),p.assets,p.assets.indexOf(a),x=>`#${p.id}/${x.id}`);
   $("lbCap").dataset.title=a.title;
+  // Side arrows stay on screen while scrolling; after a project's last asset they lead on to the next project
+  const flat=projects.flatMap(q=>q.assets.map(x=>({p:q,a:x}))),k=flat.findIndex(o=>o.a===a);
+  const side=(el,o)=>{el.hidden=!o;if(!o)return;el.href=`#${o.p.id}/${o.a.id}`;el.title=o.p===p?o.a.title:`${o.p.title}: ${o.a.title}`;el.querySelector("span").innerHTML=esc(o.a.title)+(o.p===p?"":`<small>${esc(o.p.title)}</small>`)};
+  side($("snPrev"),flat[k-1]);side($("snNext"),flat[k+1]);
+  fitSide();setTimeout(hint,300);
 }
 
 function route(){
@@ -439,7 +470,7 @@ lb.addEventListener("close",()=>{if(document.fullscreenElement)document.exitFull
 $("aShots").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)open(+b.dataset.i)});
 $("prev").onclick=()=>open(idx-1);$("next").onclick=()=>open(idx+1);$("close").onclick=()=>lb.close();
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
-addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")open(idx-1);if(e.key==="ArrowRight")open(idx+1)});
+addEventListener("keydown",e=>{if(!lb.open){const s=e.key==="ArrowLeft"?$("snPrev"):e.key==="ArrowRight"?$("snNext"):null;if(s&&!$("asset").hidden&&!s.hidden&&!e.target.closest("video,input,textarea"))location.hash=s.getAttribute("href");return}if(e.key==="ArrowLeft")open(idx-1);if(e.key==="ArrowRight")open(idx+1)});
 addEventListener("hashchange",route);
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 if(!location.hash||$(location.hash.slice(1))){history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0)}
