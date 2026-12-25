@@ -309,6 +309,7 @@ setNavH();new ResizeObserver(setNavH).observe(navEl);
 //   <studio-id>.png or logos/<studio-id>.png - studio logo, e.g. kalypso-media.png
 // Leading numbers ("01 Tropico 7", "2 Building") set the order and are not shown.
 const REPO="ballysuisse/ballysuisse.github.io";
+const VER={};
 const IMG=/\.(jpe?g|png|webp|gif)$/i,VID=/\.(mp4|webm)$/i;
 const STUDIOS=[["kalypso-media","Kalypso Media"],["gaming-minds-studios","Gaming Minds Studios"],["paradox-interactive","Paradox Interactive"],["thq-nordic","THQ Nordic"],["black-forest-games","Black Forest Games"],["ubisoft","Ubisoft"],["virtuos","Virtuos"],["playstack","Playstack"],["stubby-games","Stubby Games"]];
 
@@ -322,7 +323,8 @@ const byName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"
 // PX(css width) asks for enough pixels for this screen (pixel density included), up to the full 4096.
 const PX=css=>Math.min(4096,Math.ceil(css*(devicePixelRatio||1)/256)*256);
 // If the service is unavailable the original file is used.
-const pic=(p,w,alt)=>{const o=url(p),s=`https://wsrv.nl/?url=${encodeURIComponent(new URL(o,location.href).href)}&w=${w}&we&q=90&output=jpg`;return `<img src="${esc(s)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(o)}'">`};
+// ?v= is the file's version in the repository: a replaced image gets a new preview, not the cached old one
+const pic=(p,w,alt)=>{const o=url(p)+(VER[p]?"?v="+VER[p]:""),s=`https://wsrv.nl/?url=${encodeURIComponent(new URL(o,location.href).href)}&w=${w}&we&q=90&output=jpg`;return `<img src="${esc(s)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(o)}'">`};
 // "fixture_Scene.png", "01 Scene.jpg": the preview image of an asset
 const base=p=>p.split("/").pop().replace(IMG,"").replace(VID,"");
 const isScene=p=>/(^|[\s._-])scene([\s._-]*\d+)?$/i.test(base(p));
@@ -481,7 +483,9 @@ async function load(){
   try{
     const r=await fetch(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`);
     if(!r.ok)throw 0;
-    projects=build(((await r.json()).tree||[]).filter(f=>f.type==="blob").map(f=>f.path));
+    const files=((await r.json()).tree||[]).filter(f=>f.type==="blob");
+    files.forEach(f=>{VER[f.path]=f.sha.slice(0,8)});
+    projects=build(files.map(f=>f.path));
     if(!projects.length){note.textContent="New projects are coming soon.";note.hidden=false}
   }catch(e){note.textContent="The projects couldn't load. Please refresh the page in a minute.";note.hidden=false}
   renderGrid();renderStudios();renderSlices();route();
