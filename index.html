@@ -204,12 +204,13 @@ nav a.l:hover{color:var(--ink)}
   <h2 class="sec">Games</h2>
   <div class="list">
     <div class="row"><b>Tropico 7</b><span>Gaming Minds Studios · Kalypso Media</span><span>Frozen Lake Studios</span></div>
-    <div class="row"><b>Crusader Kings III</b><span>Paradox Development Studio · Paradox Interactive</span><span>Magic Media</span></div>
     <div class="row"><b>Destroy All Humans! 2 – Reprobed</b><span>Black Forest Games · THQ Nordic</span><span>Magic Media</span></div>
-    <div class="row"><b>Railway Empire 2</b><span>Gaming Minds Studios · Kalypso Media</span><span>Magic Media</span></div>
-    <div class="row"><b>Beyond Good &amp; Evil – 20th Anniversary Edition</b><span>Virtuos, Ubisoft Montpellier · Ubisoft</span><span>Magic Media</span></div>
     <div class="row"><b>TMNT: The Last Ronin</b><span>Black Forest Games · THQ Nordic</span><span>Magic Media</span></div>
+    <div class="row"><b>Railway Empire 2</b><span>Gaming Minds Studios · Kalypso Media</span><span>Magic Media</span></div>
+    <div class="row"><b>Crusader Kings III</b><span>Paradox Development Studio · Paradox Interactive</span><span>Magic Media</span></div>
     <div class="row"><b>Void Breaker</b><span>Stubby Games · Playstack</span><span>Magic Media</span></div>
+    <div class="row"><b>Legacy of Kain: Soul Reaver 1 &amp; 2 Remastered</b><span>Aspyr · Crystal Dynamics</span><span>Magic Media</span></div>
+    <div class="row"><b>Beyond Good &amp; Evil – 20th Anniversary Edition</b><span>Virtuos, Ubisoft Montpellier · Ubisoft</span><span>Magic Media</span></div>
   </div>
   <h3>Studios and publishers</h3>
   <div class="studios" id="studios"></div>
@@ -310,6 +311,9 @@ setNavH();new ResizeObserver(setNavH).observe(navEl);
 // Leading numbers ("01 Tropico 7", "2 Building") set the order and are not shown.
 const REPO="ballysuisse/ballysuisse.github.io";
 const VER={};
+// Order of the projects on the page (by title). Projects not listed here go after, by folder number.
+const ORDER=["Tropico 7","Cyberpunk City","Railway Empire 2","Crusader Kings III","Void Breaker","Pillar Area","Beyond Good & Evil"];
+const rank=p=>{const i=ORDER.indexOf(p.title);return i<0?ORDER.length:i};
 const IMG=/\.(jpe?g|png|webp|gif)$/i,VID=/\.(mp4|webm)$/i;
 const STUDIOS=[["kalypso-media","Kalypso Media"],["gaming-minds-studios","Gaming Minds Studios"],["paradox-interactive","Paradox Interactive"],["thq-nordic","THQ Nordic"],["black-forest-games","Black Forest Games"],["ubisoft","Ubisoft"],["virtuos","Virtuos"],["playstack","Playstack"],["stubby-games","Stubby Games"]];
 
@@ -365,7 +369,7 @@ function build(paths){
     const assets=Object.values(p.assets).filter(a=>a.shots.some(x=>IMG.test(x))).sort((a,b)=>byName(a.key,b.key));
     assets.forEach(a=>{a.shots.sort(byShot);a.id=slug(a.title);a.cover=a.cover||a.shots.find(x=>IMG.test(x))});
     return{...p,id:slug(p.title),assets,cover:p.cover||assets[0]?.cover};
-  }).filter(p=>p.assets.length).sort((a,b)=>byName(a.key,b.key));
+  }).filter(p=>p.assets.length).sort((a,b)=>rank(a)-rank(b)||byName(a.key,b.key));
 }
 
 // A card: one large image and up to three small ones beside it
